@@ -1,20 +1,28 @@
 import { cn } from "@/utils/helpers";
 import React from "react";
 import Icon from "../base/Icon";
-import { PaginationConfig } from "./table.types";
+import { PaginationMeta } from "@/types/baseApi";
 
-interface TablePaginationProps extends Required<PaginationConfig> {}
+type TablePaginationProps = {
+  meta: PaginationMeta;
+  onPageChange: (page: number) => void;
+  showTotal?: boolean;
+}
 
 export const TablePagination: React.FC<TablePaginationProps> = ({
-  currentPage,
-  pageSize,
-  totalItems,
+  meta,
   onPageChange,
   showTotal = true,
 }) => {
-  const totalPages = Math.ceil(totalItems / pageSize);
-  const startItem = (currentPage - 1) * pageSize + 1;
-  const endItem = Math.min(currentPage * pageSize, totalItems);
+  const {
+    currentPage,
+    pageSize,
+    totalRows,
+    totalPages,
+    hasPrevPage,
+    hasNextPage,
+    
+  } = meta;
 
   const getPageNumbers = () => {
     const pages: (number | string)[] = [];
@@ -50,24 +58,30 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
 
   const buttonBaseClass = "min-w-[36px] h-9 flex items-center justify-center rounded text-sm font-medium transition-colors";
 
+  // Calculate showing range - ensure numbers
+  const currentPageNum = Number(currentPage);
+  const pageSizeNum = Number(pageSize);
+  const totalRowsNum = Number(totalRows);
+  const startRow = (currentPageNum - 1) * pageSizeNum + 1;
+  const endRow = Math.min(currentPageNum * pageSizeNum, totalRowsNum);
+
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 bg-base-1 border-base-3">
       {showTotal && (
         <div className="text-sm text-body-content">
-          Showing {startItem} to {endItem} of {totalItems} entries
+          Showing {startRow} to {endRow} of {totalRows} entries
+          {totalPages > 1 && ` (Page ${currentPage} of ${totalPages})`}
         </div>
       )}
 
-      {/* Pagination */}
       <div className="flex items-center gap-1">
-        {/* First page */}
         <button
           onClick={() => onPageChange(1)}
-          disabled={currentPage === 1}
+          disabled={!hasPrevPage}
           className={cn(
             buttonBaseClass,
             "px-3",
-            currentPage === 1
+            !hasPrevPage
               ? "bg-neutral/20 text-disabled-content cursor-not-allowed"
               : "bg-neutral/20 text-body-content hover:bg-base-3"
           )}
@@ -75,14 +89,13 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
           <Icon name="ChevronsLeft" size={18} />
         </button>
 
-        {/* Previous */}
         <button
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={currentPage === 1}
+          onClick={() => onPageChange(Number(currentPage) - 1)}
+          disabled={!hasPrevPage}
           className={cn(
             buttonBaseClass,
             "px-3",
-            currentPage === 1
+            !hasPrevPage
               ? "bg-neutral/10 text-disabled-content cursor-not-allowed"
               : "bg-neutral/10 text-body-content hover:bg-base-3"
           )}
@@ -90,7 +103,6 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
           <Icon name="ChevronLeft" size={18} />
         </button>
 
-        {/* Page numbers */}
         {getPageNumbers().map((page, idx) => {
           if (page === "...") {
             return (
@@ -120,14 +132,13 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
           );
         })}
 
-        {/* Next */}
         <button
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
+          onClick={() => onPageChange(Number(currentPage) + 1)}
+          disabled={!hasNextPage}
           className={cn(
             buttonBaseClass,
             "px-3",
-            currentPage === totalPages
+            !hasNextPage
               ? "bg-neutral/10 text-disabled-content cursor-not-allowed"
               : "bg-neutral/10 text-body-content hover:bg-base-3"
           )}
@@ -135,14 +146,13 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
           <Icon name="ChevronRight" size={18} />
         </button>
 
-        {/* Last page */}
         <button
           onClick={() => onPageChange(totalPages)}
-          disabled={currentPage === totalPages}
+          disabled={!hasNextPage}
           className={cn(
             buttonBaseClass,
             "px-3",
-            currentPage === totalPages
+            !hasNextPage
               ? "bg-neutral/20 text-disabled-content cursor-not-allowed"
               : "bg-neutral/20 text-body-content hover:bg-base-3"
           )}

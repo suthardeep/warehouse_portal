@@ -2,6 +2,7 @@
 import { ReactNode } from 'react';
 import { IconName } from '../base/Icon';
 import { ChipColor } from "../base/Chip";
+import { PaginationMeta } from '@/types/baseApi';
 
 
 export interface SubColumnDef<T = any> {
@@ -127,6 +128,7 @@ export interface ActionButton {
   icon?: string;
   variant?: 'primary' | 'secondary' | 'outlined';
   onClick?: () => void;
+  className?:string
 }
 
 export interface BreadcrumbConfig {
@@ -138,12 +140,11 @@ export interface BreadcrumbConfig {
 }
 
 export interface PaginationConfig {
-  currentPage?: number;
-  pageSize?: number;
-  totalItems?: number;
-  onPageChange?: (page: number) => void;
+  meta: PaginationMeta;
+  onPageChange: (page: number) => void;
   showTotal?: boolean;
 }
+
 
 
 export interface ActionMenuItem {
@@ -200,4 +201,6 @@ export interface TableProps<T = any> {
 
 
   filterChips?:FilterChip[]
+
+  containsAction?:boolean
 }

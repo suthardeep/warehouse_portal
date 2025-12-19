@@ -36,7 +36,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     {
       logo,
       logoAlt = "Logo",
-      userRole = "Vendor",
+      userRole = "Warehouse",
       userName = "Jeel Thumar",
       userAvatar,
       menuItems,
@@ -61,15 +61,28 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
       }
     }, [activePath]);
 
-const toggleExpand = (label: string) => {
-  const isCurrentlyExpanded = expandedItems.includes(label);
-  
+const toggleExpand = (item: MenuItem) => {
+  const isCurrentlyExpanded = expandedItems.includes(item.label);
+
   if (isCurrentlyExpanded) {
-    setExpandedItems(prev => prev.filter(i => i !== label));
-  } else {
-    setExpandedItems([label]);
+    setExpandedItems(prev => prev.filter(i => i !== item.label));
+    return;
+  }
+
+  // Expand only one parent at a time
+  setExpandedItems([item.label]);
+
+  // 👉 AUTO NAVIGATE TO FIRST CHILD
+  if (item.subItems && item.subItems.length > 0) {
+    const firstChildPath = item.subItems[0].path;
+    handleNavigation(firstChildPath);
+  } 
+  // 👉 If no children, navigate to parent path
+  else if (item.path) {
+    handleNavigation(item.path);
   }
 };
+
 
     const handleNavigation = (path: string) => {
       setInternalActivePath(path);

@@ -1,13 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router'
-import Inventory from '@/features/inventory/index'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/inventory')({
-  component: RouteComponent,
+  component: () => <Outlet />,
 })
-
-function RouteComponent() {
-  return <div>
-
-    <Inventory></Inventory>
-  </div>
-}

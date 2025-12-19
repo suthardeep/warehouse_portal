@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import ReadyToShip from '@/features/orders/ready-to-ship'
+import ReadyToShip from '@/features/orders/pages/ready-to-ship'
 
 export const Route = createFileRoute('/_app/orders/ready-to-ship')({
   component: RouteComponent,

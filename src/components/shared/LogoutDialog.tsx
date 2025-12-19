@@ -30,11 +30,9 @@ const LogoutDialog: React.FC<LogoutProps> = (props) => {
       title="Logout?"
       actions={{
         primary: {
-          label: "Logout",
           onClick: handleLogout,
         },
         secondary: {
-          label: "Cancel",
           onClick: close,
           variant: "ghost",
         },

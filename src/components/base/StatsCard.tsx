@@ -2,6 +2,7 @@ import React, { forwardRef } from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "../../utils/helpers";
 import Icon from "./Icon";
+import { IconName } from "demaze-ui-lib";
 
 const cardVariants = cva(
   "w-full max-w-full rounded-lg p-4 transition-all duration-200",
@@ -124,7 +125,7 @@ const StatsCard = forwardRef<HTMLDivElement, StatsCardProps>(
                 )}
               >
                 <Icon 
-                  name={iconName} 
+                  name={iconName as IconName} 
                   size={iconSize === "sm" ? 18 : iconSize === "md" ? 20 : 24}
                   className={iconColor}
                 />

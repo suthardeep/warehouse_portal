@@ -1,10 +1,11 @@
+import React from "react";
 import { cn } from "@/utils/helpers";
 import {
   Save,
   Search,
+  SearchIcon,
   Menu,
   X,
-  LucideIcon,
   Monitor,
   Check,
   Loader2,
@@ -19,6 +20,7 @@ import {
   Archive,
   Upload,
   ChevronDown,
+  ChevronUp,
   EyeOff,
   Eye,
   CheckCircle2,
@@ -35,9 +37,12 @@ import {
   MoveUp,
   Bike,
   ImageIcon,
-  SearchIcon,
-  LucideProps,
+  ChevronsRight,
+  ChevronsLeft,
+  Trash2,
+  Move,
   BarChart3,
+  BarChart2,
   Home,
   Package,
   Tag,
@@ -49,9 +54,6 @@ import {
   TrendingUp,
   IndianRupee,
   TrendingDown,
-  ChevronUp,
-  ChevronsLeft,
-  ChevronsRight,
   Star,
   SquareChevronRight,
   Copy,
@@ -59,18 +61,39 @@ import {
   User,
   Key,
   LogOut,
-  Heart,
+  Folder,
+  ArrowRight,
+  CircleArrowDown,
+  AlertCircle,
   Triangle,
-  Circle,          
-  ClipboardList,   
+  Store,
+  LayoutGrid,
+  PlayCircle,
+  CircleDollarSign,
+  Percent,
+  Megaphone,
+  UserCog,
+  CheckSquare,
+  Inbox,
+  FileTextIcon,
+  Heart,
+  Circle,
+  ClipboardList,
   Users,
   Truck,
   ShoppingCart,
-  UserCog,
-  Map
+  Map,
+  Palette,
+  MapPin,
+  Globe,
+  LucideIcon,
+  LucideProps,
 } from "lucide-react";
 
-const iconRegistry = {
+import { customIconRegistry, type CustomIconName } from "@/assets/icons";
+
+
+const lucideIconRegistry = {
   Save,
   Search,
   SearchIcon,
@@ -90,6 +113,7 @@ const iconRegistry = {
   Archive,
   Upload,
   ChevronDown,
+  ChevronUp,
   EyeOff,
   Eye,
   CheckCircle2,
@@ -106,7 +130,12 @@ const iconRegistry = {
   MoveUp,
   Bike,
   ImageIcon,
+  ChevronsRight,
+  ChevronsLeft,
+  Trash2,
+  Move,
   BarChart3,
+  BarChart2,
   Home,
   Package,
   Tag,
@@ -118,9 +147,6 @@ const iconRegistry = {
   TrendingUp,
   IndianRupee,
   TrendingDown,
-  ChevronUp,
-  ChevronsLeft,
-  ChevronsRight,
   Star,
   SquareChevronRight,
   Copy,
@@ -128,28 +154,57 @@ const iconRegistry = {
   User,
   Key,
   LogOut,
-  Heart,
+  Folder,
+  ArrowRight,
+  CircleArrowDown,
+  AlertCircle,
   Triangle,
+  Store,
+  Grid: LayoutGrid,
+  LayoutGrid,
+  PlayCircle,
+  CircleDollarSign,
+  Percent,
+  Megaphone,
+  BarChart: BarChart2,
+  UserCog,
+  CheckSquare,
+  Inbox,
+  FileTextIcon,
+  Heart,
   Circle,
-
   ClipboardList,
   Users,
   Truck,
   ShoppingCart,
-  UserCog,
-  Map
+  Map,
+  Palette,
+  MapPin,
+  Globe,
 } satisfies Record<string, LucideIcon>;
 
-export type IconName = keyof typeof iconRegistry;
+export type LucideIconName = keyof typeof lucideIconRegistry;
+
+export type IconName = LucideIconName | CustomIconName;
+
+type IconComponent = React.ComponentType<any>;
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
-interface IconProps extends Omit<LucideProps, "size"> {
+interface IconBaseProps extends Omit<LucideProps, "size"> {
   name: IconName;
   size?: Size | number;
 }
 
-const getIconSize = (size: Size) => {
+
+
+const iconRegistry: Record<string, IconComponent | string> = {
+  ...(lucideIconRegistry as Record<LucideIconName, IconComponent>),
+  ...(customIconRegistry as Record<CustomIconName, IconComponent | string>),
+};
+
+
+const getIconSize = (size: Size): number => {
   const sizeMap: Record<Size, number> = {
     xs: 14,
     sm: 16,
@@ -157,16 +212,20 @@ const getIconSize = (size: Size) => {
     lg: 20,
     xl: 22,
   };
-  return sizeMap[size] || sizeMap["md"];
+  return sizeMap[size];
 };
 
-export default function Icon({ name, size, className, ...props }: IconProps) {
+
+export default function Icon({
+  name,
+  size = "md",
+  className,
+  ...props
+}: IconBaseProps) {
   const Component = iconRegistry[name];
 
   if (!Component) {
-    console.error(
-      `[Icon Error] Icon "${name}" does not exist in iconRegistry.`
-    );
+    console.warn(`Icon "${name}" not found in registry`);
     return null;
   }
 

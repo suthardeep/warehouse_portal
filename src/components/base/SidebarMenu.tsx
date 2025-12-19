@@ -8,7 +8,7 @@ interface SidebarMenuProps {
   menuItems: MenuItem[];
   expandedItems: string[];
   internalActivePath: string;
-  onToggleExpand: (label: string) => void;
+  onToggleExpand: (item: MenuItem) => void;
   onNavigate: (path: string) => void;
 }
 
@@ -46,7 +46,7 @@ const SidebarMenu: React.FC<SidebarMenuProps> = ({
               )}
               onClick={() => {
                 if (hasSubItems) {
-                  onToggleExpand(item.label);
+                  onToggleExpand(item);
                 } else if (item.path) {
                   onNavigate(item.path);
                 }

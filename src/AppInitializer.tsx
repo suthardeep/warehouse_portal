@@ -1,15 +1,12 @@
-// import { useQuery } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
-// import { useEffect, useState } from "react";
-// import AppLoader from "./components/empty-states/AppLoader";
+import { useEffect, useState } from "react";
 import AppShimmer from "./components/empty-states/AppShimmer";
 import GlobalNotFound from "./components/empty-states/GlobalNotFound";
 import { routeTree } from "./routeTree.gen";
-// import { useAuthStore } from "./store/useAuthStore";
-// import { TokenUtil } from "./utils/tokenUtil";
+import { useAuthStore } from "./store/useAuthStore";
 import { queryClient } from "./lib/queryClient";
-
-import { MobileNumberInput } from "demaze-ui-lib/components";
+import { TokenUtil } from "./utils/tokenUtil";
+import { getProfile } from "./features/auth/login/api/queryFunctions";
 
 export const router = createRouter({
   routeTree,
@@ -26,54 +23,58 @@ export const router = createRouter({
 export type AppRouter = typeof router;
 
 const AuthInitializer = () => {
-  // const token = TokenUtil.getToken();
-  // const { isLoggedIn, loginFail, setUser } = useAuthStore();
-  // const [isLoading, setIsLoading] = useState(true);
+  const { isLoggedIn, setAuth, clearAuth } = useAuthStore();
+  const [isChecking, setIsChecking] = useState(true);
 
-  // const { data: permissions, isLoading: isLoadingPermissions } = useQuery({
-  //   ...authQueries.getPermissions(),
-  //   enabled: !!token,
-  // });
+  useEffect(() => {
+    const checkAuth = async () => {
+      const token = TokenUtil.getToken();
+      
+      if (!token) {
+        console.log("🚫 [AUTH INIT] No token found, clearing auth");
+        clearAuth();
+        setIsChecking(false);
+        return;
+      }
 
-  // const checkIsAuthenticated = async () => {
-  //   try {
-  //     const user = await authService.getProfile();
-  //     if (user?.uniqueId) {
-  //       setUser(user);
-  //     } else {
-  //       loginFail();
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //     loginFail();
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
+      try {
+        console.log("🔍 [AUTH INIT] Token found, validating with profile API");
+        const response = await getProfile();
+        if (response?.data) {
+          console.log("✅ [AUTH INIT] Profile API success, setting auth", response.data);
+          setAuth(response.data);
+        } else {
+          console.log("❌ [AUTH INIT] Profile API returned no data, clearing auth");
+          TokenUtil.clearToken();
+          clearAuth();
+        }
+      } catch (error) {
+        console.error("💥 [AUTH INIT] Profile API failed:", error);
+        TokenUtil.clearToken();
+        clearAuth();
+      } finally {
+        setIsChecking(false);
+      }
+    };
 
+    checkAuth();
+  }, []);
 
-  // useEffect(() => {
-  //   if (!token) {
-  //     loginFail();
-  //     setIsLoading(false);
-  //     return;
-  //   }
-  //   checkIsAuthenticated();
-  // }, []);
+  if (isChecking) {
+    console.log("⏳ [AUTH INIT] Checking authentication...");
+    return <AppShimmer />;
+  }
+
+  console.log("🚀 [AUTH INIT] Auth check complete, isLoggedIn:", isLoggedIn);
 
   return (
-    <>
-      {/* <AppLoader isLoading={isLoading} /> */}
-      {!false && ( // change to isLoggedIn when auth is enabled 
-        <RouterProvider
-          router={router}
-          context={{
-            isLoggedIn: false, // change to isLoggedIn when auth is enabled 
-            queryClient,
-          }}
-        />
-      )}
-    </>
+    <RouterProvider
+      router={router}
+      context={{
+        isLoggedIn,
+        queryClient,
+      }}
+    />
   );
 };
 

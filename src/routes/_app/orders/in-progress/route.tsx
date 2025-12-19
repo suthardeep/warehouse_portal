@@ -1,4 +1,4 @@
-import InProgress from '@/features/orders/in-progress'
+import InProgress from '@/features/orders/pages/in-progress/index'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/orders/in-progress')({

@@ -29,13 +29,10 @@ const DeleteDialog: React.FC<DeleteDialogProps> = (props) => {
       close={close}
       actions={{
         primary: {
-          label: "Delete",
           onClick: onDelete,
-          loading: isDeleting,
           color: "danger",
         },
         secondary: {
-          label: "Cancel",
           onClick: close,
           variant: "filled",
           color: "neutral",

@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import NewOrders from '@/features/orders/new-orders/index'
+import NewOrders from '@/features/orders/pages/new-orders/index'
 
 export const Route = createFileRoute('/_app/orders/new-orders')({
   component: RouteComponent,

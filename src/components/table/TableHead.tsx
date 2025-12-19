@@ -11,6 +11,7 @@ interface TableHeadProps<T> {
   sortColumn?: string;
   sortDirection?: 'asc' | 'desc';
   onSort?: (key: string) => void;
+  containsAction?:boolean
 }
 
 export const TableHead = <T,>({
@@ -21,11 +22,10 @@ export const TableHead = <T,>({
   sortColumn,
   sortDirection,
   onSort,
+  containsAction=true
 }: TableHeadProps<T>) => {
-  // Calculate if we need a two-row header (when subColumns exist)
   const hasSubColumns = columns.some(col => col.subColumns && col.subColumns.length > 0);
 
-  // Flatten columns for the second row
   const flatColumns: any[] = [];
   columns.forEach(col => {
     if (col.subColumns && col.subColumns.length > 0) {
@@ -36,25 +36,24 @@ const renderSortIcons = (colKey: string) => {
   const isAsc = sortColumn === colKey && sortDirection === "asc";
   const isDesc = sortColumn === colKey && sortDirection === "desc";
 
+
+
+  console.log("contains-action----------" , containsAction)
+
   return (
     <div className="flex flex-col items-center leading-none">
 
-      {/* ASC ICON */}
       <Icon
         name="Triangle"
         size={8}
         className={cn(
           "stroke-[1.5] transition-colors",
           isAsc 
-            ? "stroke-base-content fill-base-content"  // ACTIVE → filled + stroke
-            : "stroke-base-content fill-transparent"   // INACTIVE → outline only
+            ? "stroke-base-content fill-base-content"  
+            : "stroke-base-content fill-transparent"   
         )}
       />
 
-      {/* transparent gap */}
-      {/* <div className="h-px bg-transparent" /> */}
-
-      {/* DESC ICON */}
       <Icon
         name="Triangle"
         size={8}
@@ -82,7 +81,6 @@ const renderSortIcons = (colKey: string) => {
 
   return (
     <thead className="bg-base-2 border-y border-base-content/20">
-      {/* FIRST ROW: Parent headers (only if subColumns exist) */}
       {hasSubColumns && (
         <tr>
           {selectable && (
@@ -132,9 +130,9 @@ const renderSortIcons = (colKey: string) => {
             }
           })}
 
-          <th rowSpan={2} className="w-16 px-4 py-3 text-center text-sm font-medium text-base-content uppercase">
-            Action
-          </th>
+         {containsAction && <th rowSpan={2} className="w-16 px-4 py-3 text-center text-sm font-medium text-base-content uppercase">
+            Action--
+          </th>}
         </tr>
       )}
 
@@ -210,7 +208,7 @@ const renderSortIcons = (colKey: string) => {
           ))
         )}
 
-        {!hasSubColumns && (
+        {!hasSubColumns && containsAction  &&(
           <th className="w-16 px-4 py-3 text-center text-sm font-medium text-base-content uppercase">
             Action
           </th>

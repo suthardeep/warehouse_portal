@@ -38,13 +38,15 @@ export const Table = <T extends Record<string, any>>({
   showFooter=false ,
   footerActions=[] ,
     expandedRowConfig ,
-    filterChips=[]
+    filterChips=[] ,
+    containsAction
+  
 
 }: TableProps<T>) => {
   const [internalSelectedRows, setInternalSelectedRows] = useState<Set<any>>(new Set());
   const [sortColumn, setSortColumn] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
-  const [currentPage, setCurrentPage] = useState(pagination?.currentPage || 1);
+  const [currentPage, setCurrentPage] = useState(pagination?.meta?.currentPage || 1);
 
   // Use controlled or internal selection
   const selectedRows = controlledSelectedRows || internalSelectedRows;
@@ -114,7 +116,7 @@ export const Table = <T extends Record<string, any>>({
   const paginatedData = useMemo(() => {
     if (!pagination) return sortedData;
 
-    const pageSize = pagination.pageSize || 10;
+    const pageSize = pagination?.meta?.pageSize || 10;
     const start = (currentPage - 1) * pageSize;
     const end = start + pageSize;
 
@@ -140,7 +142,7 @@ export const Table = <T extends Record<string, any>>({
       )}
 
       {/* Table */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto ">
           <table className="w-full">
             <TableHead
               columns={columns}
@@ -150,6 +152,8 @@ export const Table = <T extends Record<string, any>>({
               sortColumn={sortColumn || undefined}
               sortDirection={sortDirection}
               onSort={handleSort}
+               containsAction={containsAction}
+
             />
 
             <TableBody
@@ -175,14 +179,9 @@ export const Table = <T extends Record<string, any>>({
         {/* Pagination */}
         {pagination && !loading && data.length > 0 && (
           <TablePagination
-            currentPage={currentPage}
-            pageSize={pagination.pageSize || 10}
-            totalItems={pagination.totalItems || data.length}
-            onPageChange={(page) => {
-              setCurrentPage(page);
-              pagination.onPageChange?.(page);
-            }}
+           meta={pagination.meta}
             showTotal={pagination.showTotal}
+            onPageChange={pagination.onPageChange}
           />
         )}
 

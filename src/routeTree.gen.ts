@@ -9,18 +9,60 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as AuthIndexRouteImport } from './routes/_auth/index'
+import { Route as AuthLayoutRouteImport } from './routes/_auth/layout'
+import { Route as AppSubAdminRouteRouteImport } from './routes/_app/sub-admin/route'
+import { Route as AppProfileRouteRouteImport } from './routes/_app/profile/route'
 import { Route as AppInventoryRouteRouteImport } from './routes/_app/inventory/route'
 import { Route as AppDashboardRouteRouteImport } from './routes/_app/dashboard/route'
+import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
+import { Route as AppSubAdminIndexRouteImport } from './routes/_app/sub-admin/index'
+import { Route as AppInventoryIndexRouteImport } from './routes/_app/inventory/index'
+import { Route as AppInventorySlugRouteImport } from './routes/_app/inventory/$slug'
+import { Route as AppSubAdminSubAdminDetailsRouteRouteImport } from './routes/_app/sub-admin/sub-admin-details/route'
+import { Route as AppSubAdminRolesPermissionsRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/route'
+import { Route as AppSubAdminCreateAdminRouteRouteImport } from './routes/_app/sub-admin/create-admin/route'
 import { Route as AppOrdersReadyToShipRouteRouteImport } from './routes/_app/orders/ready-to-ship/route'
+import { Route as AppOrdersOrderInfoRouteRouteImport } from './routes/_app/orders/order-info/route'
 import { Route as AppOrdersNewOrdersRouteRouteImport } from './routes/_app/orders/new-orders/route'
 import { Route as AppOrdersInwardRouteRouteImport } from './routes/_app/orders/inward/route'
 import { Route as AppOrdersInProgressRouteRouteImport } from './routes/_app/orders/in-progress/route'
 import { Route as AppOrdersDeliveredRouteRouteImport } from './routes/_app/orders/delivered/route'
+import { Route as AppSubAdminRolesPermissionsIndexRouteImport } from './routes/_app/sub-admin/roles-permissions/index'
+import { Route as AppSubAdminSubAdminDetailsIdRouteRouteImport } from './routes/_app/sub-admin/sub-admin-details/$id/route'
+import { Route as AppSubAdminRolesPermissionsCreateRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/create/route'
+import { Route as AppSubAdminRolesPermissionsIdRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/$id/route'
+import { Route as AppSubAdminRolesPermissionsIdEditRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/$id/edit/route'
 
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthIndexRoute = AuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthLayoutRoute = AuthLayoutRouteImport.update({
+  id: '/layout',
+  path: '/layout',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AppSubAdminRouteRoute = AppSubAdminRouteRouteImport.update({
+  id: '/sub-admin',
+  path: '/sub-admin',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppProfileRouteRoute = AppProfileRouteRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppInventoryRouteRoute = AppInventoryRouteRouteImport.update({
   id: '/inventory',
@@ -32,12 +74,55 @@ const AppDashboardRouteRoute = AppDashboardRouteRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AppSubAdminIndexRoute = AppSubAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSubAdminRouteRoute,
+} as any)
+const AppInventoryIndexRoute = AppInventoryIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppInventoryRouteRoute,
+} as any)
+const AppInventorySlugRoute = AppInventorySlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => AppInventoryRouteRoute,
+} as any)
+const AppSubAdminSubAdminDetailsRouteRoute =
+  AppSubAdminSubAdminDetailsRouteRouteImport.update({
+    id: '/sub-admin-details',
+    path: '/sub-admin-details',
+    getParentRoute: () => AppSubAdminRouteRoute,
+  } as any)
+const AppSubAdminRolesPermissionsRouteRoute =
+  AppSubAdminRolesPermissionsRouteRouteImport.update({
+    id: '/roles-permissions',
+    path: '/roles-permissions',
+    getParentRoute: () => AppSubAdminRouteRoute,
+  } as any)
+const AppSubAdminCreateAdminRouteRoute =
+  AppSubAdminCreateAdminRouteRouteImport.update({
+    id: '/create-admin',
+    path: '/create-admin',
+    getParentRoute: () => AppSubAdminRouteRoute,
+  } as any)
 const AppOrdersReadyToShipRouteRoute =
   AppOrdersReadyToShipRouteRouteImport.update({
     id: '/orders/ready-to-ship',
     path: '/orders/ready-to-ship',
     getParentRoute: () => AppRouteRoute,
   } as any)
+const AppOrdersOrderInfoRouteRoute = AppOrdersOrderInfoRouteRouteImport.update({
+  id: '/orders/order-info',
+  path: '/orders/order-info',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppOrdersNewOrdersRouteRoute = AppOrdersNewOrdersRouteRouteImport.update({
   id: '/orders/new-orders',
   path: '/orders/new-orders',
@@ -59,79 +144,243 @@ const AppOrdersDeliveredRouteRoute = AppOrdersDeliveredRouteRouteImport.update({
   path: '/orders/delivered',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppSubAdminRolesPermissionsIndexRoute =
+  AppSubAdminRolesPermissionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppSubAdminRolesPermissionsRouteRoute,
+  } as any)
+const AppSubAdminSubAdminDetailsIdRouteRoute =
+  AppSubAdminSubAdminDetailsIdRouteRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AppSubAdminSubAdminDetailsRouteRoute,
+  } as any)
+const AppSubAdminRolesPermissionsCreateRouteRoute =
+  AppSubAdminRolesPermissionsCreateRouteRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => AppSubAdminRolesPermissionsRouteRoute,
+  } as any)
+const AppSubAdminRolesPermissionsIdRouteRoute =
+  AppSubAdminRolesPermissionsIdRouteRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AppSubAdminRolesPermissionsRouteRoute,
+  } as any)
+const AppSubAdminRolesPermissionsIdEditRouteRoute =
+  AppSubAdminRolesPermissionsIdEditRouteRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AppSubAdminRolesPermissionsIdRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/dashboard': typeof AppDashboardRouteRoute
-  '/inventory': typeof AppInventoryRouteRoute
+  '/inventory': typeof AppInventoryRouteRouteWithChildren
+  '/profile': typeof AppProfileRouteRoute
+  '/sub-admin': typeof AppSubAdminRouteRouteWithChildren
+  '/layout': typeof AuthLayoutRoute
+  '/': typeof AuthIndexRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/orders/inward': typeof AppOrdersInwardRouteRoute
   '/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
+  '/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
   '/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
+  '/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsRouteRouteWithChildren
+  '/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
+  '/inventory/$slug': typeof AppInventorySlugRoute
+  '/inventory/': typeof AppInventoryIndexRoute
+  '/sub-admin/': typeof AppSubAdminIndexRoute
+  '/login': typeof AuthLoginIndexRoute
+  '/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
+  '/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
+  '/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/sub-admin/roles-permissions/': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
 }
 export interface FileRoutesByTo {
   '/dashboard': typeof AppDashboardRouteRoute
-  '/inventory': typeof AppInventoryRouteRoute
+  '/profile': typeof AppProfileRouteRoute
+  '/layout': typeof AuthLayoutRoute
+  '/': typeof AuthIndexRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/orders/inward': typeof AppOrdersInwardRouteRoute
   '/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
+  '/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
   '/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
+  '/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
+  '/inventory/$slug': typeof AppInventorySlugRoute
+  '/inventory': typeof AppInventoryIndexRoute
+  '/sub-admin': typeof AppSubAdminIndexRoute
+  '/login': typeof AuthLoginIndexRoute
+  '/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
+  '/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
+  '/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
+  '/_auth': typeof AuthRouteRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRouteRoute
-  '/_app/inventory': typeof AppInventoryRouteRoute
+  '/_app/inventory': typeof AppInventoryRouteRouteWithChildren
+  '/_app/profile': typeof AppProfileRouteRoute
+  '/_app/sub-admin': typeof AppSubAdminRouteRouteWithChildren
+  '/_auth/layout': typeof AuthLayoutRoute
+  '/_auth/': typeof AuthIndexRoute
   '/_app/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/_app/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/_app/orders/inward': typeof AppOrdersInwardRouteRoute
   '/_app/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
+  '/_app/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
   '/_app/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/_app/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
+  '/_app/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsRouteRouteWithChildren
+  '/_app/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
+  '/_app/inventory/$slug': typeof AppInventorySlugRoute
+  '/_app/inventory/': typeof AppInventoryIndexRoute
+  '/_app/sub-admin/': typeof AppSubAdminIndexRoute
+  '/_auth/login/': typeof AuthLoginIndexRoute
+  '/_app/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
+  '/_app/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
+  '/_app/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/_app/sub-admin/roles-permissions/': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/_app/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/dashboard'
     | '/inventory'
+    | '/profile'
+    | '/sub-admin'
+    | '/layout'
+    | '/'
     | '/orders/delivered'
     | '/orders/in-progress'
     | '/orders/inward'
     | '/orders/new-orders'
+    | '/orders/order-info'
     | '/orders/ready-to-ship'
+    | '/sub-admin/create-admin'
+    | '/sub-admin/roles-permissions'
+    | '/sub-admin/sub-admin-details'
+    | '/inventory/$slug'
+    | '/inventory/'
+    | '/sub-admin/'
+    | '/login'
+    | '/sub-admin/roles-permissions/$id'
+    | '/sub-admin/roles-permissions/create'
+    | '/sub-admin/sub-admin-details/$id'
+    | '/sub-admin/roles-permissions/'
+    | '/sub-admin/roles-permissions/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/dashboard'
-    | '/inventory'
+    | '/profile'
+    | '/layout'
+    | '/'
     | '/orders/delivered'
     | '/orders/in-progress'
     | '/orders/inward'
     | '/orders/new-orders'
+    | '/orders/order-info'
     | '/orders/ready-to-ship'
+    | '/sub-admin/create-admin'
+    | '/sub-admin/sub-admin-details'
+    | '/inventory/$slug'
+    | '/inventory'
+    | '/sub-admin'
+    | '/login'
+    | '/sub-admin/roles-permissions/$id'
+    | '/sub-admin/roles-permissions/create'
+    | '/sub-admin/sub-admin-details/$id'
+    | '/sub-admin/roles-permissions'
+    | '/sub-admin/roles-permissions/$id/edit'
   id:
     | '__root__'
     | '/_app'
+    | '/_auth'
     | '/_app/dashboard'
     | '/_app/inventory'
+    | '/_app/profile'
+    | '/_app/sub-admin'
+    | '/_auth/layout'
+    | '/_auth/'
     | '/_app/orders/delivered'
     | '/_app/orders/in-progress'
     | '/_app/orders/inward'
     | '/_app/orders/new-orders'
+    | '/_app/orders/order-info'
     | '/_app/orders/ready-to-ship'
+    | '/_app/sub-admin/create-admin'
+    | '/_app/sub-admin/roles-permissions'
+    | '/_app/sub-admin/sub-admin-details'
+    | '/_app/inventory/$slug'
+    | '/_app/inventory/'
+    | '/_app/sub-admin/'
+    | '/_auth/login/'
+    | '/_app/sub-admin/roles-permissions/$id'
+    | '/_app/sub-admin/roles-permissions/create'
+    | '/_app/sub-admin/sub-admin-details/$id'
+    | '/_app/sub-admin/roles-permissions/'
+    | '/_app/sub-admin/roles-permissions/$id/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app': {
       id: '/_app'
       path: ''
       fullPath: ''
       preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_auth/': {
+      id: '/_auth/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/layout': {
+      id: '/_auth/layout'
+      path: '/layout'
+      fullPath: '/layout'
+      preLoaderRoute: typeof AuthLayoutRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_app/sub-admin': {
+      id: '/_app/sub-admin'
+      path: '/sub-admin'
+      fullPath: '/sub-admin'
+      preLoaderRoute: typeof AppSubAdminRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/inventory': {
       id: '/_app/inventory'
@@ -147,11 +396,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_auth/login/': {
+      id: '/_auth/login/'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof AuthLoginIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_app/sub-admin/': {
+      id: '/_app/sub-admin/'
+      path: '/'
+      fullPath: '/sub-admin/'
+      preLoaderRoute: typeof AppSubAdminIndexRouteImport
+      parentRoute: typeof AppSubAdminRouteRoute
+    }
+    '/_app/inventory/': {
+      id: '/_app/inventory/'
+      path: '/'
+      fullPath: '/inventory/'
+      preLoaderRoute: typeof AppInventoryIndexRouteImport
+      parentRoute: typeof AppInventoryRouteRoute
+    }
+    '/_app/inventory/$slug': {
+      id: '/_app/inventory/$slug'
+      path: '/$slug'
+      fullPath: '/inventory/$slug'
+      preLoaderRoute: typeof AppInventorySlugRouteImport
+      parentRoute: typeof AppInventoryRouteRoute
+    }
+    '/_app/sub-admin/sub-admin-details': {
+      id: '/_app/sub-admin/sub-admin-details'
+      path: '/sub-admin-details'
+      fullPath: '/sub-admin/sub-admin-details'
+      preLoaderRoute: typeof AppSubAdminSubAdminDetailsRouteRouteImport
+      parentRoute: typeof AppSubAdminRouteRoute
+    }
+    '/_app/sub-admin/roles-permissions': {
+      id: '/_app/sub-admin/roles-permissions'
+      path: '/roles-permissions'
+      fullPath: '/sub-admin/roles-permissions'
+      preLoaderRoute: typeof AppSubAdminRolesPermissionsRouteRouteImport
+      parentRoute: typeof AppSubAdminRouteRoute
+    }
+    '/_app/sub-admin/create-admin': {
+      id: '/_app/sub-admin/create-admin'
+      path: '/create-admin'
+      fullPath: '/sub-admin/create-admin'
+      preLoaderRoute: typeof AppSubAdminCreateAdminRouteRouteImport
+      parentRoute: typeof AppSubAdminRouteRoute
+    }
     '/_app/orders/ready-to-ship': {
       id: '/_app/orders/ready-to-ship'
       path: '/orders/ready-to-ship'
       fullPath: '/orders/ready-to-ship'
       preLoaderRoute: typeof AppOrdersReadyToShipRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/orders/order-info': {
+      id: '/_app/orders/order-info'
+      path: '/orders/order-info'
+      fullPath: '/orders/order-info'
+      preLoaderRoute: typeof AppOrdersOrderInfoRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/orders/new-orders': {
@@ -182,26 +487,150 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOrdersDeliveredRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/sub-admin/roles-permissions/': {
+      id: '/_app/sub-admin/roles-permissions/'
+      path: '/'
+      fullPath: '/sub-admin/roles-permissions/'
+      preLoaderRoute: typeof AppSubAdminRolesPermissionsIndexRouteImport
+      parentRoute: typeof AppSubAdminRolesPermissionsRouteRoute
+    }
+    '/_app/sub-admin/sub-admin-details/$id': {
+      id: '/_app/sub-admin/sub-admin-details/$id'
+      path: '/$id'
+      fullPath: '/sub-admin/sub-admin-details/$id'
+      preLoaderRoute: typeof AppSubAdminSubAdminDetailsIdRouteRouteImport
+      parentRoute: typeof AppSubAdminSubAdminDetailsRouteRoute
+    }
+    '/_app/sub-admin/roles-permissions/create': {
+      id: '/_app/sub-admin/roles-permissions/create'
+      path: '/create'
+      fullPath: '/sub-admin/roles-permissions/create'
+      preLoaderRoute: typeof AppSubAdminRolesPermissionsCreateRouteRouteImport
+      parentRoute: typeof AppSubAdminRolesPermissionsRouteRoute
+    }
+    '/_app/sub-admin/roles-permissions/$id': {
+      id: '/_app/sub-admin/roles-permissions/$id'
+      path: '/$id'
+      fullPath: '/sub-admin/roles-permissions/$id'
+      preLoaderRoute: typeof AppSubAdminRolesPermissionsIdRouteRouteImport
+      parentRoute: typeof AppSubAdminRolesPermissionsRouteRoute
+    }
+    '/_app/sub-admin/roles-permissions/$id/edit': {
+      id: '/_app/sub-admin/roles-permissions/$id/edit'
+      path: '/edit'
+      fullPath: '/sub-admin/roles-permissions/$id/edit'
+      preLoaderRoute: typeof AppSubAdminRolesPermissionsIdEditRouteRouteImport
+      parentRoute: typeof AppSubAdminRolesPermissionsIdRouteRoute
+    }
   }
 }
 
+interface AppInventoryRouteRouteChildren {
+  AppInventorySlugRoute: typeof AppInventorySlugRoute
+  AppInventoryIndexRoute: typeof AppInventoryIndexRoute
+}
+
+const AppInventoryRouteRouteChildren: AppInventoryRouteRouteChildren = {
+  AppInventorySlugRoute: AppInventorySlugRoute,
+  AppInventoryIndexRoute: AppInventoryIndexRoute,
+}
+
+const AppInventoryRouteRouteWithChildren =
+  AppInventoryRouteRoute._addFileChildren(AppInventoryRouteRouteChildren)
+
+interface AppSubAdminRolesPermissionsIdRouteRouteChildren {
+  AppSubAdminRolesPermissionsIdEditRouteRoute: typeof AppSubAdminRolesPermissionsIdEditRouteRoute
+}
+
+const AppSubAdminRolesPermissionsIdRouteRouteChildren: AppSubAdminRolesPermissionsIdRouteRouteChildren =
+  {
+    AppSubAdminRolesPermissionsIdEditRouteRoute:
+      AppSubAdminRolesPermissionsIdEditRouteRoute,
+  }
+
+const AppSubAdminRolesPermissionsIdRouteRouteWithChildren =
+  AppSubAdminRolesPermissionsIdRouteRoute._addFileChildren(
+    AppSubAdminRolesPermissionsIdRouteRouteChildren,
+  )
+
+interface AppSubAdminRolesPermissionsRouteRouteChildren {
+  AppSubAdminRolesPermissionsIdRouteRoute: typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
+  AppSubAdminRolesPermissionsCreateRouteRoute: typeof AppSubAdminRolesPermissionsCreateRouteRoute
+  AppSubAdminRolesPermissionsIndexRoute: typeof AppSubAdminRolesPermissionsIndexRoute
+}
+
+const AppSubAdminRolesPermissionsRouteRouteChildren: AppSubAdminRolesPermissionsRouteRouteChildren =
+  {
+    AppSubAdminRolesPermissionsIdRouteRoute:
+      AppSubAdminRolesPermissionsIdRouteRouteWithChildren,
+    AppSubAdminRolesPermissionsCreateRouteRoute:
+      AppSubAdminRolesPermissionsCreateRouteRoute,
+    AppSubAdminRolesPermissionsIndexRoute:
+      AppSubAdminRolesPermissionsIndexRoute,
+  }
+
+const AppSubAdminRolesPermissionsRouteRouteWithChildren =
+  AppSubAdminRolesPermissionsRouteRoute._addFileChildren(
+    AppSubAdminRolesPermissionsRouteRouteChildren,
+  )
+
+interface AppSubAdminSubAdminDetailsRouteRouteChildren {
+  AppSubAdminSubAdminDetailsIdRouteRoute: typeof AppSubAdminSubAdminDetailsIdRouteRoute
+}
+
+const AppSubAdminSubAdminDetailsRouteRouteChildren: AppSubAdminSubAdminDetailsRouteRouteChildren =
+  {
+    AppSubAdminSubAdminDetailsIdRouteRoute:
+      AppSubAdminSubAdminDetailsIdRouteRoute,
+  }
+
+const AppSubAdminSubAdminDetailsRouteRouteWithChildren =
+  AppSubAdminSubAdminDetailsRouteRoute._addFileChildren(
+    AppSubAdminSubAdminDetailsRouteRouteChildren,
+  )
+
+interface AppSubAdminRouteRouteChildren {
+  AppSubAdminCreateAdminRouteRoute: typeof AppSubAdminCreateAdminRouteRoute
+  AppSubAdminRolesPermissionsRouteRoute: typeof AppSubAdminRolesPermissionsRouteRouteWithChildren
+  AppSubAdminSubAdminDetailsRouteRoute: typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
+  AppSubAdminIndexRoute: typeof AppSubAdminIndexRoute
+}
+
+const AppSubAdminRouteRouteChildren: AppSubAdminRouteRouteChildren = {
+  AppSubAdminCreateAdminRouteRoute: AppSubAdminCreateAdminRouteRoute,
+  AppSubAdminRolesPermissionsRouteRoute:
+    AppSubAdminRolesPermissionsRouteRouteWithChildren,
+  AppSubAdminSubAdminDetailsRouteRoute:
+    AppSubAdminSubAdminDetailsRouteRouteWithChildren,
+  AppSubAdminIndexRoute: AppSubAdminIndexRoute,
+}
+
+const AppSubAdminRouteRouteWithChildren =
+  AppSubAdminRouteRoute._addFileChildren(AppSubAdminRouteRouteChildren)
+
 interface AppRouteRouteChildren {
   AppDashboardRouteRoute: typeof AppDashboardRouteRoute
-  AppInventoryRouteRoute: typeof AppInventoryRouteRoute
+  AppInventoryRouteRoute: typeof AppInventoryRouteRouteWithChildren
+  AppProfileRouteRoute: typeof AppProfileRouteRoute
+  AppSubAdminRouteRoute: typeof AppSubAdminRouteRouteWithChildren
   AppOrdersDeliveredRouteRoute: typeof AppOrdersDeliveredRouteRoute
   AppOrdersInProgressRouteRoute: typeof AppOrdersInProgressRouteRoute
   AppOrdersInwardRouteRoute: typeof AppOrdersInwardRouteRoute
   AppOrdersNewOrdersRouteRoute: typeof AppOrdersNewOrdersRouteRoute
+  AppOrdersOrderInfoRouteRoute: typeof AppOrdersOrderInfoRouteRoute
   AppOrdersReadyToShipRouteRoute: typeof AppOrdersReadyToShipRouteRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppDashboardRouteRoute: AppDashboardRouteRoute,
-  AppInventoryRouteRoute: AppInventoryRouteRoute,
+  AppInventoryRouteRoute: AppInventoryRouteRouteWithChildren,
+  AppProfileRouteRoute: AppProfileRouteRoute,
+  AppSubAdminRouteRoute: AppSubAdminRouteRouteWithChildren,
   AppOrdersDeliveredRouteRoute: AppOrdersDeliveredRouteRoute,
   AppOrdersInProgressRouteRoute: AppOrdersInProgressRouteRoute,
   AppOrdersInwardRouteRoute: AppOrdersInwardRouteRoute,
   AppOrdersNewOrdersRouteRoute: AppOrdersNewOrdersRouteRoute,
+  AppOrdersOrderInfoRouteRoute: AppOrdersOrderInfoRouteRoute,
   AppOrdersReadyToShipRouteRoute: AppOrdersReadyToShipRouteRoute,
 }
 
@@ -209,8 +638,25 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface AuthRouteRouteChildren {
+  AuthLayoutRoute: typeof AuthLayoutRoute
+  AuthIndexRoute: typeof AuthIndexRoute
+  AuthLoginIndexRoute: typeof AuthLoginIndexRoute
+}
+
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthLayoutRoute: AuthLayoutRoute,
+  AuthIndexRoute: AuthIndexRoute,
+  AuthLoginIndexRoute: AuthLoginIndexRoute,
+}
+
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
+  AuthRouteRoute: AuthRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

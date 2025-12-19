@@ -102,7 +102,7 @@ export const TableBody = <T,>({
   }
 
   return (
-    <tbody>
+    <tbody className="bg-white">
       {data.map((row, index) => {
         const key = getRowKey(row);
         const isSelected = selectedRows?.has(key);

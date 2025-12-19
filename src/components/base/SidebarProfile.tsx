@@ -1,6 +1,8 @@
 import React from 'react';
 import Icon from "@/components/base/Icon";
 import { cn } from '../../utils/helpers';
+import { useNavigate } from '@tanstack/react-router';
+import { ROUTES } from '@/constants/routes';
 
 interface SidebarProfileProps {
   userName?: string;
@@ -18,12 +20,14 @@ const SidebarProfile: React.FC<SidebarProfileProps> = ({
   onUserExpand
 }) => {
   const profileMenuItems = [
-    { label: "My Profile", icon: "User", action: "profile" },
+    { label: "My Profile", icon: "User", action: ROUTES.PROFILE},
     { label: "Manage Warehouse", icon: "Home", action: "warehouse" },
     { label: "Change Password", icon: "Key", action: "password" },
     { label: "Logout", icon: "LogOut", action: "logout" },
   ];
 
+
+const navigate = useNavigate();
   return (
     <div className="sidebar-footer p-4 pt-2 relative">
       {/* Dropdown Menu - Positioned Above */}
@@ -40,6 +44,7 @@ const SidebarProfile: React.FC<SidebarProfileProps> = ({
               onClick={(e) => {
                 e.stopPropagation();
                 console.log(`${item.action} clicked`);
+               navigate({ to: "/profile" })
                 onUserExpand(false);
               }}
             >

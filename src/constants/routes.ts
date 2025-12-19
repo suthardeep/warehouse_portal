@@ -109,4 +109,16 @@ export const ROUTES = {
     },
   },
   LOGIN: `/login`,
+
+  PROFILE:'/profile' ,
+    SUBADMIN:{
+    ROOT: "/sub-admin",
+    CREATE_NEW_ADMIN: "/sub-admin/create-admin",
+    ADMIN_DETAILS: (adminId: string) => `/sub-admin/sub-admin-details/${adminId}`,
+    EDIT_ADMIN: (adminId: string) => `/sub-admin/create-admin?id=${adminId}&mode=edit`,
+    ROLES_AND_PERMISSIONS: "/sub-admin/roles-permissions",
+    CREATE_NEW_ROLE: "/sub-admin/roles-permissions/create",
+    ROLE_DETAILS: (roleId: string) => `/sub-admin/roles-permissions/${roleId}`,
+    EDIT_ROLE: (roleId: string) => `/sub-admin/roles-permissions/${roleId}/edit`,
+  },
 };

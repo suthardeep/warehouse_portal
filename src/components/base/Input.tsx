@@ -45,7 +45,7 @@ export interface InputProps extends InputHTMLAttributesWithoutConflicts {
 export type InputRef = HTMLInputElement;
 
 const borderClasses = {
-  default: "border-[var(--input-border)]",
+  default: "border-base-content/30",
   error: "border-error",
   success: "border-success",
 };
@@ -118,7 +118,6 @@ const Input = forwardRef<InputRef, InputProps>(
     const getVariantClasses = () => {
       const baseClasses = "border transition-all duration-200 ease-in-out";
 
-      // Priority: error > success > default
       const getBorderClass = () => {
         if (error) return borderClasses.error;
         if (success) return borderClasses.success;
@@ -264,7 +263,7 @@ const Input = forwardRef<InputRef, InputProps>(
                   >
                     {showPassword ? 
                    
-                    <Icon name="EyeOff" size={20}></Icon> :<Icon name="Eye" size={20}></Icon>}
+                    <Icon name="EyeOff" size={20} className="text-body-content"></Icon> :<Icon name="Eye" size={20} className="text-body-content"></Icon>}
                   </button>
                 ) : isVerified && showStatus && !error ? (
                  <Icon 

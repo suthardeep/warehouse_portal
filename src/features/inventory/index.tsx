@@ -1,5 +1,5 @@
 import React from 'react'
-import InventoryTable from './components/InventoryTable'
+import InventoryTable from './pages/table/components/InventoryTable'
 
 const index = () => {
   return (

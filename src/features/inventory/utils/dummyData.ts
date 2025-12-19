@@ -1,3 +1,8 @@
+import { ProductInventoryData } from "../pages/details/components/inventoryDetails";
+
+
+
+
 export const inventoryData: InventoryItem[] = [
   {
     id: "i1",
@@ -108,3 +113,52 @@ export const inventoryData: InventoryItem[] = [
     imageUrl: "https://images.unsplash.com/photo-1588872657840-218e412ee62e?q=80&auto=format&fit=crop",
   },
 ];
+
+
+
+
+
+
+
+export const dummyProductInventoryData: ProductInventoryData = {
+  sku: "#NK-BS-M-US9-BL",
+  title: "iPhone 16 Series - Back Case Cover Liquid Air",
+  image: "https://i.ibb.co/Hfp5zjjC/073b32f9c068d3c327e6faa5a28604169be92607.png",
+  
+  color: {
+    name: "Rose Titanium",
+    hex: "#E8B4A0"
+  },
+  
+  quantityInStock: 20,
+  expiryDate: "31/12/2028",
+  location: "Zone 2 > Aisle 1 > Bay 12 > Rec 15",
+  countryOrigin: "Germany",
+  
+  logs: [
+    { date: "Feb 15, 2025, 10:21", quantity: 654 },
+    { date: "Feb 22, 2025, 01:45", quantity: 9009 },
+    { date: "Mar 05, 2025, 11:30", quantity: 3498 },
+    { date: "Mar 10, 2025, 09:00", quantity: 4823 },
+    { date: "Mar 15, 2025, 14:22", quantity: 9876 },
+    { date: "Mar 20, 2025, 16:45", quantity: 7832 },
+    { date: "Mar 25, 2025, 13:15", quantity: 6453 },
+    { date: "Apr 02, 2025, 08:00", quantity: 1284 },
+    { date: "Apr 10, 2025, 12:30", quantity: 213 },
+    { date: "Apr 15, 2025, 10:15", quantity: 3027 }
+  ],
+
+  logsMeta: {
+   currentPage: 1,
+   totalPages: 3,
+   currentRows:1 ,
+   hasNextPage: true,
+    hasPrevPage: false,
+    totalRows: 25,
+    pageSize: 10,
+
+
+  },  
+  
+
+}; 

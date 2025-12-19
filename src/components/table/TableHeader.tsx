@@ -1,6 +1,6 @@
-// TableHeader.tsx - Updated with Filter Chips
+// TableHeader.tsx - Fixed with proper dependencies
 import { cn } from "@/utils/helpers";
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Icon, { IconName } from "../base/Icon";
 import { Button } from "../base/Button";
 import { ActionButton, BreadcrumbConfig, FilterConfig, FilterChip } from "./table.types";
@@ -32,8 +32,15 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [pendingFilters, setPendingFilters] = useState<Record<string, any>>({});
   const [appliedFilters, setAppliedFilters] = useState<Record<string, any>>({});
+  
+  // Memoize filterChips to prevent unnecessary re-renders
+  const defaultActiveChips = useMemo(() => 
+    filterChips.filter(chip => chip.defaultActive).map(chip => chip.key),
+    [filterChips]
+  );
+  
   const [activeChips, setActiveChips] = useState<Set<string>>(
-    new Set(filterChips.filter(chip => chip.defaultActive).map(chip => chip.key))
+    new Set(defaultActiveChips)
   );
 
   const hasBreadcrumbs = breadcrumbs && breadcrumbs.items.length > 0;
@@ -65,7 +72,14 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
     }
   }
 
-  React.useEffect(() => {
+  // FIXED: Use useMemo to create stable filter keys
+  const filterKeys = useMemo(() => 
+    filters.map(filter => filter.key).join(','), 
+    [filters]
+  );
+
+  // FIXED: Use appliedFilters and filterKeys as dependencies
+  useEffect(() => {
     const initial: Record<string, any> = {};
     filters.forEach((filter) => {
       initial[filter.key] = appliedFilters[filter.key] !== undefined 
@@ -73,7 +87,19 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
         : filter.value;
     });
     setPendingFilters(initial);
-  }, [appliedFilters, filters]);
+  }, [appliedFilters, filterKeys]); // Use filterKeys instead of filters
+
+  // Alternative: Only run once on mount and when filters actually change
+  // useEffect(() => {
+  //   const initial: Record<string, any> = {};
+  //   filters.forEach((filter) => {
+  //     initial[filter.key] = appliedFilters[filter.key] !== undefined 
+  //       ? appliedFilters[filter.key] 
+  //       : filter.value;
+  //   });
+  //   setPendingFilters(initial);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []); // Empty dependency array if you only want to run once
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -147,14 +173,14 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
   const renderControls = (isBreadcrumbLayout: boolean) => {
     const searchSize = isBreadcrumbLayout ? "sm" : "md";
     const containerClass = isBreadcrumbLayout
-      ? "flex flex-wrap gap-2 items-center w-full lg:w-auto lg:ml-auto"
-      : "flex flex-col sm:flex-row gap-3 items-center w-full lg:w-auto";
+      ? "flex flex-wrap gap-2 items-center w-full lg:w-auto lg:ml-auto bg-white"
+      : "flex flex-col sm:flex-row gap-3 items-center w-full lg:w-auto bg-white";
 
     return (
       <div className={containerClass}>
         {/* Search Bar */}
         {searchable && (
-          <div className="relative flex-shrink-0">
+          <div className="relative shrink-0 bg-white">
             <Icon
               name="Search"
               size={isBreadcrumbLayout ? 16 : 18}
@@ -213,18 +239,19 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
         )}
 
         {/* Actions */}
-        {actions?.map((action, idx) => (
+        {actions && actions.length > 0 && actions?.map((action, idx) => (
           <Button
             key={idx}
             onClick={action.onClick}
             variant={action.variant === "primary" ? "filled" : "outline"}
             color="primary"
             size={searchSize}
-            startIcon={action.icon as IconName}
+            startIcon={action.icon as any}
             className={cn(
               "whitespace-nowrap flex-shrink-0",
               isBreadcrumbLayout ? "text-xs h-9" : "rounded-md",
-              action.variant === "outlined" && "border border-base-content/20"
+              action.variant === "outlined" ,
+              action.className
             )}
           >
             {action.label}
@@ -245,8 +272,8 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
 
     return (
       <>
-        <div className="py-5 px-4">
-          <div className="space-y-3">
+        <div className="py-5 px-4 bg-red-500">
+          <div className="space-y-3 bg-red-400">
             {title && (
               <h2 className="text-base-content font-semibold">
                 {title}
@@ -336,7 +363,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
 
   return (
     <>
-      <div className="py-5 px-4">
+      <div className="py-5 px-4 bg-white">
         <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
           {title && (
             <h2 className="text-lg md:text-xl font-semibold text-base-content">

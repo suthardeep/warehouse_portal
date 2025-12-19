@@ -1,4 +1,4 @@
-import InwardOrder from '@/features/orders/inward-order'
+import InwardOrder from '@/features/orders/pages/inward-order'
 import { createFileRoute } from '@tanstack/react-router'
 
 

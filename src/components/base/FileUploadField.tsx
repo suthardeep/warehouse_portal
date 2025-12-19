@@ -14,9 +14,9 @@ export interface FileUploadFieldProps {
   multiple?: boolean;
   maxFileSize?: number; // in MB
   maxFiles?: number;
-  allowedFileTypes?: string[]; // e.g., ['image/*', '.pdf', '.doc']
-  previewHeight?: string; // e.g., '120px', '10rem'
-  previewWidth?: string; // e.g., '120px', '10rem'
+  allowedFileTypes?: string[]; 
+  previewHeight?: string; 
+  previewWidth?: string; 
   filesPerRow?: number; // number of files in one row
   containerClassName?: string;
   labelClassName?: string;
@@ -231,16 +231,47 @@ const FileUploadField = forwardRef<HTMLInputElement, FileUploadFieldProps>(
             {...props}
           />
 
-          <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
-            <Icon name="Upload" className="w-10 h-10 mb-3 text-base-content opacity-60" />
-            <p className="text-sm font-medium text-base-content mb-1">
-              Drag & Drop or Choose file to upload
-            </p>
-            <p className="text-xs text-base-content opacity-70">
-              {allowedFileTypes.join(', ')} • Max {maxFileSize}MB
-              {multiple && ` • Up to ${maxFiles} files`}
-            </p>
-          </div>
+            <div
+              className={cn(
+                "flex flex-col items-center justify-center text-center gap-2 w-full h-full px-[5%] py-[5%]",
+                "sm:px-[6%] sm:py-[6%]",
+                "md:px-[8%] md:py-[8%]",
+                dropzoneClassName
+              )}
+            >
+              <Icon
+                name="Upload"
+                className={cn(
+                  "mb-[2%] text-base-content opacity-60",
+                  "w-[8%] h-[8%]",
+                  // "sm:w-[10%] sm:h-[10%]",
+                  // "md:w-[90%] md:h-[90%]"
+                )}
+                // style={{ height: "80%" }}
+                // height={24}
+              />
+              <p
+                className={cn(
+                  "text-xs font-medium text-base-content mb-0",
+                  "sm:text-sm",
+                  "md:text-base"
+                )}
+                style={{ fontSize: "80%" }}
+              >
+                Drag & Drop or Choose file to upload
+              </p>
+              <p
+                className={cn(
+                  "text-[10px] text-base-content opacity-70",
+                  "sm:text-xs",
+                  "md:text-sm"
+                )}
+                style={{ fontSize: "80%" }}
+              >
+                {allowedFileTypes.join(', ')} • Max {maxFileSize}MB
+                {multiple && ` • Up to ${maxFiles} files`}
+              </p>
+            </div>
         </div>
 
         {/* Error Messages */}

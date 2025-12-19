@@ -51,6 +51,9 @@ export const sidebarMenuItems: MenuItem[] = [
   {
     label: "Sub-Admins",
     icon: "UserCog",
-    path: "/sub-admins",
+    subItems: [
+      { label: "Sub-Admins List", path: "/sub-admin" },
+      { label: "Roles & Permissions", path: "/sub-admin/roles-permissions" },
+    ],
   },
 ];

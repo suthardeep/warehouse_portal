@@ -1,6 +1,6 @@
 import { LocalStorageUtil } from "./localStorageUtil";
 
-const TOKEN_KEY = "aavak-vendor-token";
+const TOKEN_KEY = "aavak-warehouse-token";
 
 export const TokenUtil = {
   setToken(token: string): void {
@@ -11,7 +11,15 @@ export const TokenUtil = {
     return LocalStorageUtil.getItem<string>(TOKEN_KEY);
   },
 
+  hasToken(): boolean {
+    return !!this.getToken();
+  },
+
   removeToken(): void {
     LocalStorageUtil.removeItem(TOKEN_KEY);
+  },
+
+  clearToken(): void {
+    this.removeToken();
   },
 };
