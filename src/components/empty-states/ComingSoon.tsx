@@ -146,15 +146,7 @@ const ComingSoon: React.FC<ComingSoonProps> = ({
         </div>
 
         {/* Additional Info Card */}
-        <div 
-          className="mt-4 p-4 rounded-2xl text-center"
-          style={{ 
-            background: 'var(--base-1)',
-            border: '1px solid var(--base-300)'
-          }}
-        >
-         
-        </div>
+       
       </div>
 
       <style>{`

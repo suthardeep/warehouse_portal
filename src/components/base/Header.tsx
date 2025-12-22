@@ -28,7 +28,7 @@ const Header: FC<HeaderProps> = ({
 
   // Get user data from store
   const userName = user ? user.fullName : "Warehouse User";
-  const userAvatar = user?.imageUrl; // This might not exist in warehouse response
+  const userAvatar = user?.imageUrl; 
   
   const setOpacity = (e: React.MouseEvent<HTMLElement>, value: string) => {
     (e.currentTarget as HTMLElement).style.opacity = value;
@@ -39,25 +39,18 @@ return (
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-0.5">
 
-          {breadcrumbs.length > 0 && (
-            <nav className="flex items-center gap-1 text-xl"> {/* Increased gap and text size */}
+           {breadcrumbs.length > 0 && (
+            <nav className="flex items-center gap-1 text-xl">
               {breadcrumbs.map((crumb, index) => (
                 <React.Fragment key={index}>
-                  {index > 0 && (
-                    <Icon 
-                      name="ChevronRight" 
-                      size={20}  
-                      className="text-white" 
-                    />
-                  )}
+                  {index > 0 && <Icon name="ChevronRight" size={20} className="text-base-content" />}
                   <span
                     className={cn(
-                      "transition-opacity text-base", 
+                      "transition-opacity text-base",
                       index === breadcrumbs.length - 1 ? "font-light" : "cursor-pointer font-light"
                     )}
                     style={{
                       opacity: index === breadcrumbs.length - 1 ? 1 : 0.6,
-                      color: "white",
                     }}
                     onClick={() => navigate({ to: crumb.path ?? "/dashboard" })}
                     onMouseEnter={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.8")}
