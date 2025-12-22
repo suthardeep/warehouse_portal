@@ -12,33 +12,32 @@ interface LogoutProps {
 const LogoutDialog: React.FC<LogoutProps> = (props) => {
   const { close, isOpen } = props;
 
-  const loginFail = useAuthStore((s) => s.loginFail);
-  const clearUser = useAuthStore((s) => s.clearUser);
+  const logout = useAuthStore((s) => s.logout);
   const router = useRouter();
 
   const handleLogout = () => {
-    TokenUtil.removeToken();
-    clearUser();
-    loginFail();
+    logout(); // This clears both token and auth state
     router.navigate({ to: ROUTES.LOGIN });
   };
 
   return (
-    <Dialog
+   <Dialog
       isOpen={isOpen}
       close={close}
-      title="Logout?"
+      title="Logout"
       actions={{
         primary: {
+          children: "Logout",
           onClick: handleLogout,
         },
         secondary: {
+          children: "Cancel",
           onClick: close,
           variant: "ghost",
         },
       }}
     >
-      <h6 className="text-base-3 dark:text-neutral-content">
+      <h6 className="text-base-content">
         Are you sure you want to logout?
       </h6>
     </Dialog>

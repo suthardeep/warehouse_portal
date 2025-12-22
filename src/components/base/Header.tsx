@@ -1,31 +1,35 @@
-import React, { FC, JSX } from "react";
+import React, { FC, JSX, useState } from "react";
 import { Icon } from "demaze-ui-lib/components";
 import { cn } from "demaze-ui-lib/utils";
-
-type Breadcrumb = {
-  label: string;
-  onClick?: () => void;
-};
+import { useNavigate } from "@tanstack/react-router";
+import { getBreadcrumbs } from "@/utils/getBreadCrumbs";
+import { useAuthStore } from '@/store/useAuthStore';
 
 interface HeaderProps {
   greeting?: string;
   subtitle?: string;
-  breadcrumbs?: Breadcrumb[];
   showBack?: boolean;
   onBackClick?: () => void;
-  userAvatar?: string;
   showNotification?: boolean;
 }
 
 const Header: FC<HeaderProps> = ({
   greeting,
   subtitle,
-  breadcrumbs = [],
   showBack = false,
   onBackClick,
-  userAvatar = "profile.jpg",
   showNotification = true,
 }): JSX.Element => {
+  const { user } = useAuthStore();
+  const [showNotifPanel, setShowNotifPanel] = useState(false);
+  const navigate = useNavigate();
+
+  const breadcrumbs = getBreadcrumbs();
+
+  // Get user data from store
+  const userName = user ? user.fullName : "Warehouse User";
+  const userAvatar = user?.imageUrl; // This might not exist in warehouse response
+  
   const setOpacity = (e: React.MouseEvent<HTMLElement>, value: string) => {
     (e.currentTarget as HTMLElement).style.opacity = value;
   };
@@ -55,7 +59,7 @@ return (
                       opacity: index === breadcrumbs.length - 1 ? 1 : 0.6,
                       color: "white",
                     }}
-                    onClick={() => crumb.onClick?.()}
+                    onClick={() => navigate({ to: crumb.path ?? "/dashboard" })}
                     onMouseEnter={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.8")}
                     onMouseLeave={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.6")}
                   >
@@ -94,26 +98,66 @@ return (
         </div>
 
         <div className="flex items-center gap-2">
-
           {showNotification && (
-            <button
-              className="transition-opacity opacity-60"
-              onMouseEnter={(e) => setOpacity(e, "0.8")}
-              onMouseLeave={(e) => setOpacity(e, "0.6")}
-              type="button"
-            >
-              <Icon name="Bell" size={20}  className="text-base-1"  />
-            </button>
+            <div className="relative">
+              <button
+                className="relative p-2.5 rounded-lg hover:bg-base-3 transition-all group"
+                type="button"
+                onMouseEnter={() => setShowNotifPanel(true)}
+                onMouseLeave={() => setShowNotifPanel(false)}
+              >
+                <Icon 
+                  name="Bell" 
+                  size={20} 
+                  className="text-body-content group-hover:text-base-content transition-colors" 
+                />
+                <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-base-1 animate-pulse" />
+              </button>
+
+              {/* Notification Panel */}
+              {showNotifPanel && (
+                <div 
+                  className="absolute right-0 top-full mt-2 w-80 bg-base-1 rounded-xl shadow-lg border border-base-3 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+                  onMouseEnter={() => setShowNotifPanel(true)}
+                  onMouseLeave={() => setShowNotifPanel(false)}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Icon name="Bell" size={18} className="text-primary-600" />
+                    <h3 className="font-semibold text-base-content">Notifications</h3>
+                  </div>
+                  <div className="flex flex-col items-center justify-center py-8 text-center">
+                    <div className="w-12 h-12 rounded-full bg-base-3 flex items-center justify-center mb-3">
+                      <Icon name="Bell" size={24} className="text-disabled-content" />
+                    </div>
+                    <p className="text-sm text-body-content">
+                      Your notifications will appear here
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
 
-          <img
-            src={userAvatar}
-            alt="User avatar"
-            className="w-10 h-10 rounded-lg"
-            style={{
-              border: "2px solid rgba(255, 255, 255, 0.2)",
-            }}
-          />
+          {/* User Avatar - Updated to match admin-ui style */}
+          {userAvatar ? (
+            <img
+              src={userAvatar}
+              alt="User avatar"
+              className="w-10 h-10 rounded-xl object-cover shadow-sm hover:shadow-md transition-all cursor-pointer hover:scale-105"
+              style={{
+                border: "2px solid rgba(255, 255, 255, 0.2)",
+              }}
+            />
+          ) : (
+            <div 
+              className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer hover:scale-105"
+              onClick={() => navigate({ to: "/profile" })}
+            >
+              <span className="text-white font-semibold text-base">
+                {userName.charAt(0)}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </header>

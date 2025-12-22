@@ -7,6 +7,8 @@ import { useGetAllRolesQuery, useDeleteRoleMutation } from "../../api/queryHooks
 import { RoleListItemApi } from "../../types/roles"; 
 import { PaginationMeta } from "@/types/baseApi";
 import DeleteDialog from "@/components/compound/DeleteDialog";
+import { toast } from "@/components/toast/Sonner";
+import { showErrorToasts } from "@/utils/helpers";
 
 type Roles = RoleListItemApi; 
 
@@ -32,17 +34,8 @@ const RolesTable: React.FC = () => {
     data: roleData, 
     isLoading, 
     isFetching, 
-    isError,
-    error
+    isError 
   } = useGetAllRolesQuery(params);
-
-  // Debug logging
-  console.log('🔥 RolesTable - Query params:', params);
-  console.log('🔥 RolesTable - isLoading:', isLoading);
-  console.log('🔥 RolesTable - isFetching:', isFetching);
-  console.log('🔥 RolesTable - isError:', isError);
-  console.log('🔥 RolesTable - error:', error);
-  console.log('🔥 RolesTable - data:', roleData);
 
   const deleteRoleMutation = useDeleteRoleMutation();
   
@@ -55,16 +48,16 @@ const RolesTable: React.FC = () => {
       header: "ROLE",
       cellType: "text",
       render: (row) => (
-        <span className="font-light text-base text-base-content">{row.name}</span>
+        <span className="font-normal text-sm text-base-content">{row.name}</span>
       ),
     },
     {
-      key: "adminUserCount", 
+      key: "warehouseUserCount", 
       header: "ASSIGNED USERS",
       cellType: "text",
       align: "center",
       render: (row) => (
-        <span className="font-light text-base text-base-content">{row.adminUserCount}</span>
+        <span className="font-normal text-sm text-base-content">{row.warehouseUserCount}</span>
       ),
     },
     {
@@ -73,7 +66,7 @@ const RolesTable: React.FC = () => {
       cellType: "text",
       sortable: true,
       render: (row) => (
-        <span className="font-light text-base text-base-content">
+        <span className="font-normal text-sm text-base-content">
           {new Date(row.createdAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}
         </span>
       )
@@ -99,12 +92,15 @@ const RolesTable: React.FC = () => {
     if (roleToDelete) {
       deleteRoleMutation.mutate(roleToDelete.id, {
         onSuccess: () => {
+          toast.success(`Role "${roleToDelete.name}" deleted successfully!`);
           setDeleteDialogOpen(false);
           setRoleToDelete(null);
         },
         onError: (error) => {
           console.error('Failed to delete role:', error);
-          // You can add toast notification here if available
+          showErrorToasts(error);
+          setDeleteDialogOpen(false);
+          setRoleToDelete(null);
         }
       });
     }

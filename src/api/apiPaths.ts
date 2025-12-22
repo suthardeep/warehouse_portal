@@ -1,7 +1,7 @@
 export const apiPaths = {
   auth: {
-    login: "auth/login",
-    profile: "vendor/profile", // Profile endpoint for auth validation
+    login: "warehouse/auth/login",
+    profile: "warehouse/auth/profile",
     verifyTokens: "auth/verify-tokens",
     logout: "auth/logout",
 
@@ -10,12 +10,7 @@ export const apiPaths = {
   },
 
 
-onboarding:{
-  businessDetails:"vendor/business-details" ,
-  brandDetails:"vendor/brand-details" ,
-  bankDetails:"vendor/bank-details" ,
-  submitVerification:"vendor/submit-verification"
-} ,
+
   dashboard: "dashboard",
   careers: "career",
   events: "events",
@@ -24,29 +19,29 @@ onboarding:{
 
 
    subAdmins: {
-    create: "admin/sub-admins",
-    getAll: "admin/sub-admins", 
-    getById: "admin/sub-admins",
-    updateById: "admin/sub-admins",
-    deleteById: "admin/sub-admins"
+    create: "warehouse/staff",
+    getAll: "warehouse/staff", 
+    getById: "warehouse/staff",
+    updateById: "warehouse/staff",
+    deleteById: "warehouse/staff"
   },
 
   roles:{
-    create:"roles" ,
-    getAll:"roles" ,
-    getById:"roles" ,
-    updateById:"roles",
-    deleteById:"roles"
+    create:"warehouse/roles" ,
+    getAll:"warehouse/roles" ,
+    getById:"warehouse/roles" ,
+    updateById:"warehouse/roles",
+    deleteById:"warehouse/roles"
   },
 
 
     media:{
     upload: "media/upload",
     bulkUpload: "media/bulk-upload",
-    vendorList: "media/list",
-    vendorFolders: "media/groups",
-    list: "media/list",
-    folders: "media/groups",
+    vendorList: "media/my-list",
+    vendorFolders: "media/my-groups",
+    list: "media/my-list",
+    folders: "media/my-groups",
     deleteMany: "media/delete",
     changeFolder: "media/change-folder",
     fetchByid: "media",

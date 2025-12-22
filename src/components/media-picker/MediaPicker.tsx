@@ -124,6 +124,7 @@ interface MediaPickerProps {
   addButtonWidthPercent?: number;
   required?: boolean;
   error?: string;
+  disabled?: boolean;
 }
 
 export const MediaPicker: React.FC<MediaPickerProps> = ({
@@ -167,6 +168,7 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
   addButtonWidthPercent = 50,
   required = false,
   error,
+  disabled = false,
 }) => {
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const cleanedValue = value.length > 0 ? value : getMediaPickerValue(ids, urls);
@@ -174,6 +176,7 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
 
 
   const handleRemove = (id: string) => {
+    if (disabled) return;
     onChange(cleanedValue.filter((i) => i.id !== id));
   };
 
@@ -217,6 +220,7 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
   };
 
   const handleConfirm = (newItems: MediaItem[]) => {
+    if (disabled) return;
     const existingIds = new Set(cleanedValue.map((v) => v.id));
     const uniqueNew = newItems.filter((i) => !existingIds.has(i.id));
     const combinedItems = [...cleanedValue, ...uniqueNew];
@@ -455,9 +459,12 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
             {canAddMore && (
               <button
                 type="button"
-                onClick={() => setIsGalleryOpen(true)}
+                onClick={disabled ? undefined : () => setIsGalleryOpen(true)}
                 className={cn(
-                  "rounded-2xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center hover:border-primary hover:bg-primary-50 transition-all duration-300 text-gray-500 hover:text-primary cursor-pointer bg-gradient-to-br from-gray-50 via-white to-gray-50 group hover:shadow-lg active:scale-95",
+                  "rounded-2xl border-2 border-dashed flex flex-col items-center justify-center transition-all duration-300 bg-gradient-to-br from-gray-50 via-white to-gray-50 group",
+                  disabled 
+                    ? "border-gray-200 text-gray-300 cursor-not-allowed opacity-60"
+                    : "border-gray-300 text-gray-500 hover:border-primary hover:bg-primary-50 hover:text-primary cursor-pointer hover:shadow-lg active:scale-95",
                   "h-[20dvh]",
                   buildSizeClasses(itemSizeConfig),
                   itemClassName,

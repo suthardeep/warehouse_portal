@@ -6,9 +6,7 @@ const LoginForm = () => {
     <div className="flex h-dvh bg-gray-50 overflow-hidden">
       <Sidebar
         logo="aavak-logo.svg"
-        userRole="Vendor"
-        userName="Jeel Thumar"
-        userAvatar="profile.jpg"
+        
         activePath="/orders/active"
         menuItems={[
           { 

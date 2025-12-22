@@ -29,24 +29,27 @@ const DeleteDialog: React.FC<DeleteDialogProps> = (props) => {
       close={close}
       actions={{
         primary: {
+          children: "Delete",
           onClick: onDelete,
-          color: "danger",
+          isLoading: isDeleting,
+          color: "primary",
+          variant: "filled",
         },
         secondary: {
+          children: "Cancel",
           onClick: close,
-          variant: "filled",
+          variant: "outline",
           color: "neutral",
         },
       }}
     >
-      <h6 className="text-base-3 dark:text-neutral-content">
+      <div className="text-gray-600 dark:text-gray-300">
         Are you sure you want to delete{" "}
-        <span className="text-base-3 dark:text-neutral-content !text-base font-semibold">
-          {" "}
-          {name}{" "}
+        <span className="font-semibold text-gray-900 dark:text-white">
+          {name}
         </span>
         ?
-      </h6>
+      </div>
       {content && content}
     </Dialog>
   );

@@ -1,14 +1,6 @@
-import ProfilePage from '@/features/profile/components/ProfilePage'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
+import ProfilePage from '@/features/profile';
 
 export const Route = createFileRoute('/_app/profile')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return (<div className=''>
-
-    <ProfilePage></ProfilePage>
-    
-  </div>)
-}
+  component: ProfilePage,
+});

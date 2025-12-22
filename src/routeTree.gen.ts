@@ -13,10 +13,15 @@ import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AuthIndexRouteImport } from './routes/_auth/index'
 import { Route as AuthLayoutRouteImport } from './routes/_auth/layout'
+import { Route as AppVendorsRouteRouteImport } from './routes/_app/vendors/route'
 import { Route as AppSubAdminRouteRouteImport } from './routes/_app/sub-admin/route'
+import { Route as AppShipmentsRouteRouteImport } from './routes/_app/shipments/route'
 import { Route as AppProfileRouteRouteImport } from './routes/_app/profile/route'
+import { Route as AppPaymentsRouteRouteImport } from './routes/_app/payments/route'
 import { Route as AppInventoryRouteRouteImport } from './routes/_app/inventory/route'
+import { Route as AppDeliveryStaffRouteRouteImport } from './routes/_app/delivery-staff/route'
 import { Route as AppDashboardRouteRouteImport } from './routes/_app/dashboard/route'
+import { Route as AppAlertsRouteRouteImport } from './routes/_app/alerts/route'
 import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
 import { Route as AppSubAdminIndexRouteImport } from './routes/_app/sub-admin/index'
 import { Route as AppInventoryIndexRouteImport } from './routes/_app/inventory/index'
@@ -30,6 +35,7 @@ import { Route as AppOrdersNewOrdersRouteRouteImport } from './routes/_app/order
 import { Route as AppOrdersInwardRouteRouteImport } from './routes/_app/orders/inward/route'
 import { Route as AppOrdersInProgressRouteRouteImport } from './routes/_app/orders/in-progress/route'
 import { Route as AppOrdersDeliveredRouteRouteImport } from './routes/_app/orders/delivered/route'
+import { Route as AppOrdersCustomDeliveryRouteRouteImport } from './routes/_app/orders/custom-delivery/route'
 import { Route as AppSubAdminRolesPermissionsIndexRouteImport } from './routes/_app/sub-admin/roles-permissions/index'
 import { Route as AppSubAdminSubAdminDetailsIdRouteRouteImport } from './routes/_app/sub-admin/sub-admin-details/$id/route'
 import { Route as AppSubAdminRolesPermissionsCreateRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/create/route'
@@ -54,9 +60,19 @@ const AuthLayoutRoute = AuthLayoutRouteImport.update({
   path: '/layout',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const AppVendorsRouteRoute = AppVendorsRouteRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppSubAdminRouteRoute = AppSubAdminRouteRouteImport.update({
   id: '/sub-admin',
   path: '/sub-admin',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppShipmentsRouteRoute = AppShipmentsRouteRouteImport.update({
+  id: '/shipments',
+  path: '/shipments',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppProfileRouteRoute = AppProfileRouteRouteImport.update({
@@ -64,14 +80,29 @@ const AppProfileRouteRoute = AppProfileRouteRouteImport.update({
   path: '/profile',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppPaymentsRouteRoute = AppPaymentsRouteRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppInventoryRouteRoute = AppInventoryRouteRouteImport.update({
   id: '/inventory',
   path: '/inventory',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppDeliveryStaffRouteRoute = AppDeliveryStaffRouteRouteImport.update({
+  id: '/delivery-staff',
+  path: '/delivery-staff',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppDashboardRouteRoute = AppDashboardRouteRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppAlertsRouteRoute = AppAlertsRouteRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
@@ -144,6 +175,12 @@ const AppOrdersDeliveredRouteRoute = AppOrdersDeliveredRouteRouteImport.update({
   path: '/orders/delivered',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppOrdersCustomDeliveryRouteRoute =
+  AppOrdersCustomDeliveryRouteRouteImport.update({
+    id: '/orders/custom-delivery',
+    path: '/orders/custom-delivery',
+    getParentRoute: () => AppRouteRoute,
+  } as any)
 const AppSubAdminRolesPermissionsIndexRoute =
   AppSubAdminRolesPermissionsIndexRouteImport.update({
     id: '/',
@@ -176,12 +213,18 @@ const AppSubAdminRolesPermissionsIdEditRouteRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/alerts': typeof AppAlertsRouteRoute
   '/dashboard': typeof AppDashboardRouteRoute
+  '/delivery-staff': typeof AppDeliveryStaffRouteRoute
   '/inventory': typeof AppInventoryRouteRouteWithChildren
+  '/payments': typeof AppPaymentsRouteRoute
   '/profile': typeof AppProfileRouteRoute
+  '/shipments': typeof AppShipmentsRouteRoute
   '/sub-admin': typeof AppSubAdminRouteRouteWithChildren
+  '/vendors': typeof AppVendorsRouteRoute
   '/layout': typeof AuthLayoutRoute
   '/': typeof AuthIndexRoute
+  '/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/orders/inward': typeof AppOrdersInwardRouteRoute
@@ -202,10 +245,16 @@ export interface FileRoutesByFullPath {
   '/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
 }
 export interface FileRoutesByTo {
+  '/alerts': typeof AppAlertsRouteRoute
   '/dashboard': typeof AppDashboardRouteRoute
+  '/delivery-staff': typeof AppDeliveryStaffRouteRoute
+  '/payments': typeof AppPaymentsRouteRoute
   '/profile': typeof AppProfileRouteRoute
+  '/shipments': typeof AppShipmentsRouteRoute
+  '/vendors': typeof AppVendorsRouteRoute
   '/layout': typeof AuthLayoutRoute
   '/': typeof AuthIndexRoute
+  '/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/orders/inward': typeof AppOrdersInwardRouteRoute
@@ -228,12 +277,18 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/_auth': typeof AuthRouteRouteWithChildren
+  '/_app/alerts': typeof AppAlertsRouteRoute
   '/_app/dashboard': typeof AppDashboardRouteRoute
+  '/_app/delivery-staff': typeof AppDeliveryStaffRouteRoute
   '/_app/inventory': typeof AppInventoryRouteRouteWithChildren
+  '/_app/payments': typeof AppPaymentsRouteRoute
   '/_app/profile': typeof AppProfileRouteRoute
+  '/_app/shipments': typeof AppShipmentsRouteRoute
   '/_app/sub-admin': typeof AppSubAdminRouteRouteWithChildren
+  '/_app/vendors': typeof AppVendorsRouteRoute
   '/_auth/layout': typeof AuthLayoutRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_app/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/_app/orders/delivered': typeof AppOrdersDeliveredRouteRoute
   '/_app/orders/in-progress': typeof AppOrdersInProgressRouteRoute
   '/_app/orders/inward': typeof AppOrdersInwardRouteRoute
@@ -256,12 +311,18 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/alerts'
     | '/dashboard'
+    | '/delivery-staff'
     | '/inventory'
+    | '/payments'
     | '/profile'
+    | '/shipments'
     | '/sub-admin'
+    | '/vendors'
     | '/layout'
     | '/'
+    | '/orders/custom-delivery'
     | '/orders/delivered'
     | '/orders/in-progress'
     | '/orders/inward'
@@ -282,10 +343,16 @@ export interface FileRouteTypes {
     | '/sub-admin/roles-permissions/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/alerts'
     | '/dashboard'
+    | '/delivery-staff'
+    | '/payments'
     | '/profile'
+    | '/shipments'
+    | '/vendors'
     | '/layout'
     | '/'
+    | '/orders/custom-delivery'
     | '/orders/delivered'
     | '/orders/in-progress'
     | '/orders/inward'
@@ -307,12 +374,18 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_auth'
+    | '/_app/alerts'
     | '/_app/dashboard'
+    | '/_app/delivery-staff'
     | '/_app/inventory'
+    | '/_app/payments'
     | '/_app/profile'
+    | '/_app/shipments'
     | '/_app/sub-admin'
+    | '/_app/vendors'
     | '/_auth/layout'
     | '/_auth/'
+    | '/_app/orders/custom-delivery'
     | '/_app/orders/delivered'
     | '/_app/orders/in-progress'
     | '/_app/orders/inward'
@@ -368,11 +441,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLayoutRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/_app/vendors': {
+      id: '/_app/vendors'
+      path: '/vendors'
+      fullPath: '/vendors'
+      preLoaderRoute: typeof AppVendorsRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/sub-admin': {
       id: '/_app/sub-admin'
       path: '/sub-admin'
       fullPath: '/sub-admin'
       preLoaderRoute: typeof AppSubAdminRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/shipments': {
+      id: '/_app/shipments'
+      path: '/shipments'
+      fullPath: '/shipments'
+      preLoaderRoute: typeof AppShipmentsRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/profile': {
@@ -382,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProfileRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/payments': {
+      id: '/_app/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof AppPaymentsRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/inventory': {
       id: '/_app/inventory'
       path: '/inventory'
@@ -389,11 +483,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppInventoryRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/delivery-staff': {
+      id: '/_app/delivery-staff'
+      path: '/delivery-staff'
+      fullPath: '/delivery-staff'
+      preLoaderRoute: typeof AppDeliveryStaffRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/dashboard': {
       id: '/_app/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/alerts': {
+      id: '/_app/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AppAlertsRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_auth/login/': {
@@ -485,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/orders/delivered'
       fullPath: '/orders/delivered'
       preLoaderRoute: typeof AppOrdersDeliveredRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/orders/custom-delivery': {
+      id: '/_app/orders/custom-delivery'
+      path: '/orders/custom-delivery'
+      fullPath: '/orders/custom-delivery'
+      preLoaderRoute: typeof AppOrdersCustomDeliveryRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/sub-admin/roles-permissions/': {
@@ -609,10 +724,16 @@ const AppSubAdminRouteRouteWithChildren =
   AppSubAdminRouteRoute._addFileChildren(AppSubAdminRouteRouteChildren)
 
 interface AppRouteRouteChildren {
+  AppAlertsRouteRoute: typeof AppAlertsRouteRoute
   AppDashboardRouteRoute: typeof AppDashboardRouteRoute
+  AppDeliveryStaffRouteRoute: typeof AppDeliveryStaffRouteRoute
   AppInventoryRouteRoute: typeof AppInventoryRouteRouteWithChildren
+  AppPaymentsRouteRoute: typeof AppPaymentsRouteRoute
   AppProfileRouteRoute: typeof AppProfileRouteRoute
+  AppShipmentsRouteRoute: typeof AppShipmentsRouteRoute
   AppSubAdminRouteRoute: typeof AppSubAdminRouteRouteWithChildren
+  AppVendorsRouteRoute: typeof AppVendorsRouteRoute
+  AppOrdersCustomDeliveryRouteRoute: typeof AppOrdersCustomDeliveryRouteRoute
   AppOrdersDeliveredRouteRoute: typeof AppOrdersDeliveredRouteRoute
   AppOrdersInProgressRouteRoute: typeof AppOrdersInProgressRouteRoute
   AppOrdersInwardRouteRoute: typeof AppOrdersInwardRouteRoute
@@ -622,10 +743,16 @@ interface AppRouteRouteChildren {
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppAlertsRouteRoute: AppAlertsRouteRoute,
   AppDashboardRouteRoute: AppDashboardRouteRoute,
+  AppDeliveryStaffRouteRoute: AppDeliveryStaffRouteRoute,
   AppInventoryRouteRoute: AppInventoryRouteRouteWithChildren,
+  AppPaymentsRouteRoute: AppPaymentsRouteRoute,
   AppProfileRouteRoute: AppProfileRouteRoute,
+  AppShipmentsRouteRoute: AppShipmentsRouteRoute,
   AppSubAdminRouteRoute: AppSubAdminRouteRouteWithChildren,
+  AppVendorsRouteRoute: AppVendorsRouteRoute,
+  AppOrdersCustomDeliveryRouteRoute: AppOrdersCustomDeliveryRouteRoute,
   AppOrdersDeliveredRouteRoute: AppOrdersDeliveredRouteRoute,
   AppOrdersInProgressRouteRoute: AppOrdersInProgressRouteRoute,
   AppOrdersInwardRouteRoute: AppOrdersInwardRouteRoute,

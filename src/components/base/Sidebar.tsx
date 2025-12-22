@@ -3,6 +3,7 @@ import SidebarHeader from './SidebarHeader';
 import SidebarMenu from './SidebarMenu';
 import SidebarProfile from './SidebarProfile';
 import { cn } from '@/utils/helpers';
+import { useAuthStore } from '@/store/useAuthStore';
 
 export interface SubMenuItem {
   label: string;
@@ -21,9 +22,6 @@ export interface MenuItem {
 export interface SidebarProps {
   logo: string;
   logoAlt?: string;
-  userRole?: string;
-  userName?: string;
-  userAvatar?: string;
   menuItems: MenuItem[];
   activePath?: string;
   onNavigate?: (path: string) => void;
@@ -36,9 +34,6 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     {
       logo,
       logoAlt = "Logo",
-      userRole = "Warehouse",
-      userName = "Jeel Thumar",
-      userAvatar,
       menuItems,
       activePath,
       onNavigate,
@@ -51,9 +46,12 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     const [expandedItems, setExpandedItems] = useState<string[]>([]);
     const [userExpanded, setUserExpanded] = useState(false);
     const [internalActivePath, setInternalActivePath] = useState(activePath || '');
+    const { user } = useAuthStore();
 
-
-    console.log("uservatar" , userAvatar)
+    // Get user data from store
+    const userName = user ? user.fullName : "Warehouse User";
+    const userRole = user?.role || "Warehouse";
+    const userAvatar = user?.imageUrl; 
 
     React.useEffect(() => {
       if (activePath !== undefined) {
@@ -69,15 +67,12 @@ const toggleExpand = (item: MenuItem) => {
     return;
   }
 
-  // Expand only one parent at a time
   setExpandedItems([item.label]);
 
-  // 👉 AUTO NAVIGATE TO FIRST CHILD
   if (item.subItems && item.subItems.length > 0) {
     const firstChildPath = item.subItems[0].path;
     handleNavigation(firstChildPath);
   } 
-  // 👉 If no children, navigate to parent path
   else if (item.path) {
     handleNavigation(item.path);
   }
@@ -121,9 +116,6 @@ const toggleExpand = (item: MenuItem) => {
         />
 
         <SidebarProfile
-          userName={userName}
-          userRole={userRole}
-          userAvatar={userAvatar}
           userExpanded={userExpanded}
           onUserExpand={setUserExpanded}
         />

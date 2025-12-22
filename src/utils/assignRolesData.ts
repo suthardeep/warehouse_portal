@@ -5,15 +5,11 @@ export const assignedRolesData: RolePermission[] = [
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
-    module: 'Inventory',
-    permissions: { view: false, add: false, edit: false, delete: false }
-  },
-  {
     module: 'Orders',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
-    module: 'Alerts',
+    module: 'Customers',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
@@ -21,27 +17,54 @@ export const assignedRolesData: RolePermission[] = [
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
-    module: 'Delivery Staff',
+    module: 'Products',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
-    module: 'Payments & Transactions',
+    module: 'Warehouse',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
-    module: 'Shipments',
+    module: 'Categories',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'UGC Campaigns',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Aavak Coins',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Discounts & Offers',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Promote Products',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Reports & Analytics',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Alerts & Requests',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
   {
     module: 'Sub-Admins',
     permissions: { view: false, add: false, edit: false, delete: false }
   },
-  
+  {
+    module: 'CMS',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  },
+  {
+    module: 'Banners',
+    permissions: { view: false, add: false, edit: false, delete: false }
+  }
 ];
-
-
-
-
 
 export const availablePermissions: Permission[] = [
   { key: 'view', label: 'VIEW' },
@@ -50,22 +73,24 @@ export const availablePermissions: Permission[] = [
   { key: 'delete', label: 'DELETE' },
 ];
 
-
-
 export const allModules: string[] = [
   "Dashboard",
-  "Inventory",
   "Orders",
-  "Alerts",
+  "Customers",
   "Vendors",
-  "Delivery Staff",
-  "Payments & Transactions",
-  "Shipments",
+  "Products",
+  "Warehouse",
+  "Categories",
+  "UGC Campaigns",
+  "Aavak Coins",
+  "Discounts & Offers",
+  "Promote Products",
+  "Reports & Analytics",
+  "Alerts & Requests",
   "Sub-Admins",
-
+  "CMS",
+  "Banners"
 ];
-
-
 
 export const createEmptyPermissions = (modules: string[]): RolePermission[] => {
   return modules.map(module => ({
@@ -73,5 +98,3 @@ export const createEmptyPermissions = (modules: string[]): RolePermission[] => {
     permissions: { view: false, add: false, edit: false, delete: false }
   }));
 };
-
-

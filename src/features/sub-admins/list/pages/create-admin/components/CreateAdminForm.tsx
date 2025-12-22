@@ -4,9 +4,10 @@ import { Input } from "@/components/base/Input";
 import { Button } from "@/components/base/Button";
 import Dropdown from "@/components/base/DropDown";
 import { cn } from "@/utils/helpers";
-import { CreateAdminFormData, CreateAdminSchema } from "../../../../schemas/createAdmin.schema";
+import { CreateAdminFormData, CreateAdminSchema, CreateSubAdminPayloadSchema } from "../../../../schemas/createAdmin.schema";
 import { CreateAdminFormProps } from "../../../types/subAdmin";
 import { useGetAllRolesQuery } from "../../../../roles/api/queryHooks";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
   onSubmit,
@@ -18,16 +19,19 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
   cancelButtonText = "Cancel",
 }) => {
   const isEditMode = title.includes('Edit'); // Detect edit mode from title
+  const { user } = useAuthStore(); // Get current user for warehouseId
+  
   // Fetch roles from API
   const { data: rolesData, isLoading: rolesLoading } = useGetAllRolesQuery({ 
     page: 1, 
-    pageSize: 100 // Get all roles for dropdown
+    pageSize: 100 
   });
 
   const roleOptions = rolesData?.data?.map((role: { id: string; name: string }) => ({
     label: role.name,
     value: role.id
   })) || [];
+  
   const [formData, setFormData] = useState<CreateAdminFormData>({
     profileImageUrl: initialData?.profileImageUrl || "",
     firstName: initialData?.firstName || "",
@@ -35,7 +39,8 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
     email: initialData?.email || "",
     password: initialData?.password || "",
     customRoleIds: initialData?.customRoleIds || [],
-    allowSensitiveInfo: initialData?.allowSensitiveInfo ?? true,
+    isActive: initialData?.isActive ?? true,
+    allowSensitiveInfo: initialData?.allowSensitiveInfo ?? false,
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof CreateAdminFormData, string>>>({});
@@ -52,9 +57,18 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
   // Real-time field validation
   const validateField = (field: keyof CreateAdminFormData, value: any) => {
     try {
-      // Validate individual field using Zod schema
-      const fieldSchema = CreateAdminSchema.shape[field];
+      // Use CreateAdminSchema for form validation as it has all the fields
+      const schema = CreateAdminSchema;
+      const fieldSchema = schema.shape[field as keyof typeof schema.shape];
+      
       if (fieldSchema) {
+        // Special handling for password in edit mode
+        if (field === 'password' && isEditMode && (!value || value.trim() === '')) {
+          // Don't validate empty password in edit mode
+          setErrors((prev) => ({ ...prev, [field]: undefined }));
+          return;
+        }
+        
         fieldSchema.parse(value);
         // Clear error if validation passes
         setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -68,6 +82,9 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
   };
 
   const validate = (): boolean => {
+    // Use CreateAdminSchema for form validation as it has all the fields
+    const schema = CreateAdminSchema;
+    
     // Create validation data based on mode
     const validationData = { ...formData };
     
@@ -76,8 +93,8 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
       delete validationData.password;
     }
     
-    // Use Zod schema validation
-    const result = CreateAdminSchema.safeParse(validationData);
+    // Use appropriate Zod schema validation
+    const result = schema.safeParse(validationData);
     
     if (!result.success) {
       const fieldErrors: Partial<Record<keyof CreateAdminFormData, string>> = {};
@@ -210,7 +227,7 @@ export const CreateAdminForm: React.FC<CreateAdminFormProps> = ({
                   handleChange("password", value);
                 }}
                 onBlur={(e) => validateField("password", e.target.value)}
-                placeholder={isEditMode ? "Enter new password (leave blank to keep current)" : "Enter password"}
+                placeholder={isEditMode ? "Enter new password" : "Enter password"}
                 togglePassword
                 required={!isEditMode} // Required only in create mode
                 error={errors.password}

@@ -41,7 +41,7 @@ export const AdminDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-base-2 ">
+    <div className="min-h-screen bg-base-2">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Admin Details Card */}
         <AdminDetailsCard
@@ -56,7 +56,9 @@ export const AdminDetails = () => {
         />
 
         {/* Logs Table */}
-        <LogsTable data={logsData} title="Logs" />
+        <div className="">
+          <LogsTable data={logsData} title="Logs" />
+        </div>
       </div>
     </div>
   );

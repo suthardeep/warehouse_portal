@@ -110,8 +110,8 @@ export const ROUTES = {
   },
   LOGIN: `/login`,
 
-  PROFILE:'/profile' ,
-    SUBADMIN:{
+  PROFILE: '/profile',
+  SUBADMIN: {
     ROOT: "/sub-admin",
     CREATE_NEW_ADMIN: "/sub-admin/create-admin",
     ADMIN_DETAILS: (adminId: string) => `/sub-admin/sub-admin-details/${adminId}`,

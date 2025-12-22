@@ -13,7 +13,7 @@ export const RolePermissionApiSchema = z.object({
 // 2. Schema for the Create/Update Role Payload
 export const CreateRolePayloadSchema = z.object({
   name: z.string().min(1, "Role title is required"),
-  permissions: z.array(RolePermissionApiSchema).min(1, "At least one module permission is required"),
+  modulePermissions: z.array(RolePermissionApiSchema).min(1, "At least one module permission is required"),
 });
 
 // 3. Type inference (Source of Truth for Payload Types)

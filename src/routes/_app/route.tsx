@@ -47,15 +47,12 @@ function AppLayout() {
         <Sidebar 
           menuItems={sidebarMenuItems} 
           logo="/aavak-logo.svg" 
-          userAvatar="/profile.jpg" 
           onNavigate={handleNavigation} 
         />
       </div>
 
       <div className="flex-1 flex flex-col gap-2">
         <Header 
-          breadcrumbs={breadcrumbs}
-          userAvatar="/profile.jpg"
         />
 
         <div className="flex-1 rounded-md overflow-auto">

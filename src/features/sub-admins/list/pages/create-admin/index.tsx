@@ -5,6 +5,7 @@ import CreateAdminForm from './components/CreateAdminForm';
 import { CreateAdminFormData, CreateSubAdminPayloadSchema, UpdateSubAdminPayloadSchema } from '../../../schemas/createAdmin.schema';
 import { ROUTES } from '@/constants/routes';
 import { useCreateSubAdminMutation, useGetSubAdminDetailsQuery, useUpdateSubAdminMutation } from '../../api/queryHooks';
+import { useAuthStore } from '@/store/useAuthStore';
 
 interface SearchParams {
   id?: string;
@@ -14,6 +15,7 @@ interface SearchParams {
 const CreateAdminPage: React.FC = () => {
   const search = useSearch({ strict: false }) as SearchParams;
   const navigate = useNavigate();
+  const { user } = useAuthStore(); // Get current user for warehouseId
   
   const isEditMode = search.mode === 'edit' && search.id;
   const adminId = search.id;
@@ -27,18 +29,34 @@ const CreateAdminPage: React.FC = () => {
     console.log('🚀 Form submitted with data:', formData);
     
     try {
-      // TODO: REVERT - Remove this default profile image logic when ready
-      // Ensure profileImageUrl has a default value if empty
-      const processedFormData = {
-        ...formData,
-        profileImageUrl: formData.profileImageUrl || "https://via.placeholder.com/150/cccccc/ffffff?text=Profile"
+      // Check if user is available
+      if (!user?.warehouseId) {
+        console.error('❌ User or warehouseId not available:', user);
+        toast.error("Unable to get warehouse information. Please try logging in again.");
+        return;
+      }
+
+      // Create base API payload
+      const basePayload = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        warehouseId: user.warehouseId, // Get from current user
+        customRoleIds: formData.customRoleIds,
+        profileImageUrl: formData.profileImageUrl || "https://via.placeholder.com/150/cccccc/ffffff?text=Profile",
+        ...(formData.password && formData.password.trim() !== '' && { password: formData.password })
       };
+
+      // Add role only for create mode, not for update mode
+      const apiPayload = isEditMode 
+        ? basePayload 
+        : { ...basePayload, role: "warehouse_admin" };
       
-      console.log('📦 API Payload:', processedFormData);
+      console.log('📦 API Payload:', apiPayload);
       
       // Use appropriate schema based on mode
       const schema = isEditMode ? UpdateSubAdminPayloadSchema : CreateSubAdminPayloadSchema;
-      const validationResult = schema.safeParse(processedFormData);
+      const validationResult = schema.safeParse(apiPayload);
       if (!validationResult.success) {
         console.error('❌ Validation failed:', validationResult.error);
         toast.error("Validation failed. Please check all fields.");
@@ -68,13 +86,13 @@ const CreateAdminPage: React.FC = () => {
         toast.success(`Admin '${formData.firstName} ${formData.lastName}' updated successfully!`);
       } else {
         console.log('➕ Creating new admin...');
-        const result = await createMutation.mutateAsync(validationResult.data);
+        const result = await createMutation.mutateAsync(validationResult.data as any);
         console.log('✅ Create result:', result);
         toast.success(`Admin '${formData.firstName} ${formData.lastName}' created successfully!`);
       }
       
-      // Navigate back to sub-admin list
-      navigate({ to: ROUTES.SUBADMIN.ROOT });
+      // Navigate back to sub-admin list with replace to prevent back button issues
+      navigate({ to: ROUTES.SUBADMIN.ROOT, replace: true });
     } catch (error) {
       const errorMessage = (error as { message?: string })?.message || "Failed to save admin.";
       console.error('💥 Error saving admin:', error);
@@ -83,7 +101,9 @@ const CreateAdminPage: React.FC = () => {
   };
 
   const handleCancel = () => {
-    navigate({ to: ROUTES.SUBADMIN.ROOT });
+    // Use replace: true to replace current history entry instead of adding new one
+    // This prevents the back button from going back to create/edit mode
+    navigate({ to: ROUTES.SUBADMIN.ROOT, replace: true });
   };
 
   if (isEditMode && isLoading) {
@@ -105,7 +125,8 @@ const CreateAdminPage: React.FC = () => {
             profileImageUrl: adminData.profileImageUrl || '',
             password: '', 
             customRoleIds: adminData.customRoles?.map(role => role.id) || [], // Extract role IDs from customRoles array
-            allowSensitiveInfo: true // Default value since API doesn't return this yet
+            isActive: adminData.isActive ?? true, // Use actual value from API
+            allowSensitiveInfo: adminData.allowSensitiveInfo ?? false // Use actual value from API
           } : undefined}
         />
       </div>

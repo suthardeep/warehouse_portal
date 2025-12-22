@@ -19,7 +19,7 @@ export interface UpdateRolePayload extends CreateRolePayload {}
 export interface RoleListItemApi {
   id: string;
   name: string;
-  adminUserCount?: number; // Number of users assigned to this role
+  warehouseUserCount?: number; // Number of warehouse users assigned to this role
   createdAt: string; // ISO date string
 }
 
@@ -33,10 +33,9 @@ export type GetAllRolesResponse = BaseApiResponse<PaginatedRoleList>;
 export interface RoleDetailsApi {
   id: string;
   name: string;
-  permissions: RolePermissionApi[];
-  createdBy: string;
+  permissions: RolePermissionApi[]; // Warehouse API returns 'permissions' field
+  createdByWarehouseUserId?: string;
   createdAt: string;
-  
 }
 export type GetRoleDetailsResponse = BaseApiResponse<RoleDetailsApi>;
 

@@ -10,7 +10,7 @@ export const fetchFolders = (params: FolderSearchParams) => {
     params: {
       search: params.search || '',
       page: params.page || 1,
-      limit: params.limit || 20,
+      pageSize: params.limit || 20,
     }
   }) as Promise<PaginatedResponse<string>>;
 };
@@ -22,7 +22,7 @@ export const fetchFiles = (params: MediaFileParams) => {
     params: {
       search: params.search || '',
       page: params.page || 1,
-      limit: params.limit || 20,
+      pageSize: params.limit || 20,
       group: params.group,
     },
   }) as Promise<PaginatedResponse<MediaItem>>;
@@ -35,8 +35,8 @@ export const uploadFiles = (data: UploadMediaProps) => {
     formData.append(`files`, item);
   });
 
-  formData.append(`uploader`, "vendor");
-  formData.append(`platformType`, "vendor");
+  formData.append(`uploader`, "warehouse");
+  formData.append(`platformType`, "warehouse");
   formData.append(`group`, data.group);
 
   return apiService({

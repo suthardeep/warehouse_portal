@@ -51,9 +51,12 @@ export const CreateAdminSchema = z.object({
     }, {
       message: "Password must be at least 8 characters with uppercase, lowercase, and number"
     }),
+ 
   customRoleIds: z.array(z.string())
     .min(1, "At least one role is required"),
-  allowSensitiveInfo: z.boolean().default(true),
+  // Keep these for form state but don't send to API
+  isActive: z.boolean().default(true).optional(),
+  allowSensitiveInfo: z.boolean().default(false).optional(),
 });
 
 export const RoleSchema = z.enum(["finance", "hr", "operations", "it"]);
@@ -68,15 +71,25 @@ export type MediaItem = z.infer<typeof MediaItemSchema>;
 export type Role = z.infer<typeof RoleSchema>;
 
 // Create mode schema - password is required
-export const CreateSubAdminPayloadSchema = CreateAdminSchema.extend({
+export const CreateSubAdminPayloadSchema = z.object({
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email("Invalid email format"),
   password: z.string()
     .min(1, "Password is required")
     .min(8, "Password must be at least 8 characters")
     .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, "Password must contain at least one uppercase letter, one lowercase letter, and one number"),
+  warehouseId: z.string().min(1, "Warehouse ID is required"),
+  customRoleIds: z.array(z.string()).min(1, "At least one role is required"),
+  profileImageUrl: z.string().optional(),
+  role: z.string().default("warehouse_admin"),
 });
 
 // Update mode schema - password is optional but if provided, must meet requirements
-export const UpdateSubAdminPayloadSchema = CreateAdminSchema.extend({
+export const UpdateSubAdminPayloadSchema = z.object({
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email("Invalid email format"),
   password: z.string()
     .optional()
     .refine((val) => {
@@ -88,6 +101,9 @@ export const UpdateSubAdminPayloadSchema = CreateAdminSchema.extend({
     }, {
       message: "Password must be at least 8 characters with uppercase, lowercase, and number"
     }),
+  warehouseId: z.string().min(1, "Warehouse ID is required"),
+  customRoleIds: z.array(z.string()).min(1, "At least one role is required"),
+  profileImageUrl: z.string().optional(),
 });
 
 // Type for API payload
@@ -99,6 +115,7 @@ export const AdminFieldSchemas = {
   lastName: CreateAdminSchema.shape.lastName,
   email: CreateAdminSchema.shape.email,
   customRoleIds: CreateAdminSchema.shape.customRoleIds,
+  isActive: CreateAdminSchema.shape.isActive,
   allowSensitiveInfo: CreateAdminSchema.shape.allowSensitiveInfo,
   profileImageUrl: CreateAdminSchema.shape.profileImageUrl,
 };

@@ -29,17 +29,8 @@ const SubAdminsTable: React.FC = () => {
     data: subAdminData,
     isLoading,
     isFetching,
-    isError,
-    error
+    isError
   } = useGetAllSubAdminsQuery(params);
-
-  // Debug logging
-  console.log('🔥 SubAdminsTable - Query params:', params);
-  console.log('🔥 SubAdminsTable - isLoading:', isLoading);
-  console.log('🔥 SubAdminsTable - isFetching:', isFetching);
-  console.log('🔥 SubAdminsTable - isError:', isError);
-  console.log('🔥 SubAdminsTable - error:', error);
-  console.log('🔥 SubAdminsTable - data:', subAdminData);
 
   const subAdmins: SubAdmin[] = subAdminData?.data || [];
   const meta: PaginationMeta | undefined = subAdminData?.meta;
@@ -62,7 +53,7 @@ const SubAdminsTable: React.FC = () => {
         />
       </div>
 
-      <span className="font-light text-base text-base-content">
+      <span className="font-normal text-sm text-body-content">
         {`${row.firstName || ""} ${row.lastName || ""}`.trim() || "Unnamed Admin"}
       </span>
     </div>
@@ -75,15 +66,16 @@ const SubAdminsTable: React.FC = () => {
       header: "EMAIL ID",
       cellType: "text",
       render: (row) => (
-        <span className="font-light text-base text-base-content">{row.email}</span>
+        <span className="font-normal text-sm text-body-content">{row.email}</span>
       ),
     },
     {
       key: "customRoleNames",
       header: "ROLES ASSIGNED",
       cellType: "text",
+      align:"center" ,
       render: (row) => (
-        <span className="font-light text-base text-base-content">
+        <span className="font-normal text-sm text-body-content">
           {row.customRoleNames?.length || 0}
         </span>
       ),
@@ -92,8 +84,10 @@ const SubAdminsTable: React.FC = () => {
       key: "isActive",
       header: "STATUS",
       cellType: "custom",
+            align:"center" ,
+
       render: (row) => (
-        <span className={`px-2 py-1 rounded-full font-light text-base ${
+        <span className={`px-2 py-1 rounded-full font-normal text-sm text-body-content ${
           row.isActive 
             ? 'bg-success-100 text-success-700' 
             : 'bg-error-100 text-error-700'
@@ -106,9 +100,11 @@ const SubAdminsTable: React.FC = () => {
       key: "createdAt",
       header: "DATE OF CREATION",
       cellType: "text",
+            align:"center" ,
+
       sortable: true,
       render: (row) => (
-        <span className="font-light text-base text-base-content">
+        <span className="font-normal text-sm text-body-content">
           {new Date(row.createdAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}
         </span>
       )
@@ -154,7 +150,7 @@ const SubAdminsTable: React.FC = () => {
       }
       actions={[
         {
-          label: "Create Admin Account",
+          label: "Create Admin ",
           icon: "Plus",
           variant: "primary",
           onClick: handleCreateNewAdmin
@@ -182,11 +178,7 @@ const SubAdminsTable: React.FC = () => {
             });
           },
         },
-        {
-          label: "Delete",
-          icon: "Trash2",
-          onClick: (row) => console.log("Delete admin:", row),
-        },
+    
       ]}
     />
   );

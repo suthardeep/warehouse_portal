@@ -26,10 +26,6 @@ const rolesApi = {
     },
 
     getAllRoles: (params: any): Promise<GetAllRolesResponse> => {
-        console.log('🔥 API getAllRoles called with params:', params);
-        console.log('🔥 API endpoint:', apiPaths.roles.getAll);
-        console.log('🔥 Full URL will be:', `${import.meta.env.VITE_BACKEND_URL}${apiPaths.roles.getAll}`);
-        
         return apiService({
             method: "GET",
             endpoint: apiPaths.roles.getAll, 
@@ -46,7 +42,7 @@ const rolesApi = {
 
     updateRole: ({ roleId, data }: { roleId: string, data: UpdateRolePayload }): Promise<UpdateRoleResponse> => {
         return apiService({
-            method: "PATCH",
+            method: "PUT",
             data: data,
             endpoint: `${apiPaths.roles.updateById}/${roleId}`, 
         });

@@ -15,8 +15,6 @@ export interface RolePermission {
   permissions: Record<string, boolean>;
 }
 
-
-
 interface RolePermissionMatrixProps {
   title: string;
   mode: 'view' | 'edit';
@@ -50,13 +48,9 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
 }) => {
   const isViewMode = mode === 'view';
 
-
-
-
   const handlePermissionToggle = (module: string, permission: string, currentValue: boolean) => {
     if (isViewMode) return;
     onPermissionChange?.(module, permission, !currentValue);
-    
   };
 
   const handleSelectAllToggle = (permission: string, currentValue: boolean) => {
@@ -67,10 +61,6 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
   const isAllSelected = (permissionKey: string) => {
     return data.every(row => row.permissions[permissionKey]);
   };
-
-
-
-
 
   const renderCheckbox = (isChecked: boolean, onClick?: () => void) => {
     if (isViewMode) {
@@ -108,40 +98,40 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-base-3 overflow-hidden">
-      {/* Title */}
-      <div className="py-4 px-4 border-b border-base-3">
+    <div className="bg-white rounded-lg border border-body-content/20 h-full flex flex-col">
+      {/* Sticky Title */}
+      <div className="py-4 px-4 border-b border-body-content/20 bg-white flex-shrink-0">
         <h2 className="text-base font-semibold text-base-content">
           {title}
         </h2>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
+      {/* Scrollable Table Container */}
+      <div className="flex-1 overflow-auto">
         <table className="w-full">
-          <thead className=''>
-            <tr className="bg-base-2 border-b  border-b-body-content/20 border-t border-t-body-content/20 ">
-              <th className="px-4 py-3 text-left text-sm font-semibold text-base-content align-middle ">
+          {/* Sticky Header */}
+          <thead className='sticky top-0 z-30 bg-base-2'>
+            <tr className="bg-base-2 border-b border-body-content/20">
+              <th className="px-4 py-3 text-left text-sm font-semibold text-base-content align-middle bg-base-2">
               </th>
               {permissions.map(permission => (
                 <th 
                   key={permission.key}
-                  className="px-4 py-3 text-sm font-semibold text-base-content uppercase tracking-wide align-middle"
+                  className="px-4 py-3 text-sm font-semibold text-base-content uppercase tracking-wide align-middle bg-base-2"
                 >
                   <div className="flex justify-center items-center">
                     {permission.label}
                   </div>
-
                 </th>
               ))}
             </tr>
           </thead>
 
           <tbody className="bg-white">
-            {/* Select All Row */}
+            {/* Sticky Select All Row - exactly below header with no gap */}
             {!isViewMode && showSelectAllRow && (
-              <tr className="border-b border-base-3 bg-base-2/50">
-                <td className="px-4 py-3 align-middle">
+              <tr className="sticky border-b border-body-content/20 z-20 bg-white border-t border-body-content/20"  style={{ top: '41px' }}>
+                <td className="px-4 py-3 align-middle bg-base-2/50">
                   <div className="flex items-center gap-2">
                     <Icon name="CheckSquare" size={18} className="text-base-content/60" />
                     <span className="text-sm font-medium text-base-content">ALL</span>
@@ -150,7 +140,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
                 {permissions.map(permission => {
                   const allSelected = isAllSelected(permission.key);
                   return (
-                    <td key={permission.key} className="px-4 py-3 align-middle">
+                    <td key={permission.key} className="px-4 py-3 align-middle bg-base-2/50">
                       <div className="flex justify-center items-center">
                         {renderCheckbox(
                           allSelected,
@@ -163,11 +153,12 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
               </tr>
             )}
 
+            {/* Scrollable Rows */}
             {data.map((row, index) => (
               <tr 
                 key={row.module}
                 className={cn(
-                  "border-b border-base-3",
+                  "border-b border-body-content/20",
                   index % 2 === 0 ? "bg-white" : "bg-base-2/30"
                 )}
               >
@@ -195,8 +186,9 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
         </table>
       </div>
 
+      {/* Sticky Buttons Footer */}
       {!isViewMode && onSaveClick && onCancelClick && (
-        <div className="py-4 px-4 border-t border-base-3 flex justify-end gap-3">
+        <div className="py-4 px-4 border-t border-body-content/20 bg-white flex justify-end gap-3 flex-shrink-0">
           <Button
             onClick={onCancelClick}
             variant="outline"
@@ -217,11 +209,13 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({
       )}
 
       {showPagination && meta && onPageChange && (
-        <TablePagination
-          meta={meta}
-          onPageChange={onPageChange}
-          showTotal={true}
-        />
+        <div className="flex-shrink-0">
+          <TablePagination
+            meta={meta}
+            onPageChange={onPageChange}
+            showTotal={true}
+          />
+        </div>
       )}
     </div>
   );

@@ -72,7 +72,6 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
   icon,
   noOptionsText = "No options found",
   maxHeight = "300px",
-  clearable = false, // DEFAULT TO FALSE
 }, ref) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -85,20 +84,14 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
     isLoading,
   });
 
-  const TEXT_SIZE_MAP = {
-    sm: "text-sm",
-    md: "text-sm",
-    lg: "text-sm",
-  };
-
   const sizeClasses = {
-    sm: `${TEXT_SIZE_MAP.sm} py-1.5 px-2.5`,
-    md: `${TEXT_SIZE_MAP.md} py-2 px-4`,
-    lg: `${TEXT_SIZE_MAP.lg} py-2.5 px-4`,
+    sm: "text-xs py-1.5 px-2.5",
+    md: "text-sm py-2 px-3",
+    lg: "text-sm py-2.5 px-3",
   };
 
   const selectedValues = multiple ? (Array.isArray(value) ? value : []) : (value != null ? [value] : []);
-
+  
   const selectedOptionsMap = new Map<any, DropdownOption>();
   options.forEach(opt => {
     if (selectedValues.includes(opt.value)) {
@@ -177,7 +170,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
         <Label 
           required={required} 
           className={cn(
-            error ? "text-error" : success ? "text-success" : "text-base-content/40",
+            error && "text-error", 
+            success && "text-success", 
             labelClassName
           )}
         >
@@ -188,67 +182,60 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
       <div
         onClick={handleToggle}
         className={cn(
-          "flex items-center gap-4 cursor-pointer rounded-md border-1 transition-all",
-          "bg-base-1", 
+          "flex items-center justify-between cursor-pointer rounded-lg border transition-all",
+          "bg-base-1 border-base-content/30", 
           error && "border-error",
           success && "border-success",
-          !error && !success && "border-base-content/40",
+          !error && !success && "border-base-content/30",
           sizeClasses[inputSize],
           disabled && "opacity-50 cursor-not-allowed bg-base-2"
         )}
       >
-        <span className={cn(
-          "whitespace-nowrap flex-1", 
-          TEXT_SIZE_MAP[inputSize],
-          hasValue ? "text-base-content/50" : "text-base-content/50"
-        )}>
+        <span className={cn("flex-1 text-body-content ", !hasValue && "text-body-content")}>
           {displayValue}
         </span>
-        
-        {clearable && hasValue && !disabled && (
-          <div onClick={handleClear} className="cursor-pointer flex-shrink-0">
+        <div className="flex items-center gap-2">
+          {hasValue && !disabled && (
+            <div onClick={handleClear} className="cursor-pointer">
+              <Icon 
+                name="X"
+                size={16} 
+                className="text-body-content hover:text-base-content" 
+              />
+            </div>
+          )}
+          {icon || (
             <Icon 
-              name="X"
-              size={16} 
-              className="text-base-content hover:text-error" 
+              name="ChevronDown"
+              size={20} 
+              className={cn(
+                "transition-transform text-body-content", 
+                isOpen && "rotate-180"
+              )} 
             />
-          </div>
-        )}
-        
-        { (
-          <Icon 
-            name={icon as IconName  || 'ChevronDown'}
-            size={18} 
-            className={cn(
-              "transition-transform text-base-content flex-shrink-0", 
-              isOpen && "rotate-180"
-            )} 
-          />
-        )}
+          )}
+        </div>
       </div>
 
       {isOpen && (
         <div
           className={cn(
-            "absolute z-50 w-full mt-1 border border-base-content/40 rounded-lg shadow-lg bg-base-1",
+            "absolute z-50 w-full mt-1 border border-base-2 rounded-lg shadow-lg bg-base-1",
             "top-full"
           )}
           style={{ maxHeight }}
         >
           {searchable && (
-            <div className="p-2 border-b border-base-content/40">
-              <div className="flex items-center gap-2 px-3 py-2 border border-base-content/40 rounded-lg bg-base-2">
-                <Icon name="Search" size={16} className="text-base-content" />
+            <div className="p-2 border-b border-base-2">
+              <div className="flex items-center gap-2 px-3 py-2 border border-base-2 rounded-lg bg-base-2">
+                <Icon name="Search" size={16} className="text-disabled-content" />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={handleSearch}
                   placeholder={searchPlaceholder}
-                  className={cn(
-                    "flex-1 bg-transparent outline-none text-base-content/40 placeholder:text-base-content/30", 
-                    TEXT_SIZE_MAP[inputSize]
-                  )}
+                  className="flex-1 bg-transparent outline-none text-sm text-base-content placeholder:text-disabled-content"
                 />
               </div>
             </div>
@@ -256,7 +243,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
 
           <div className="overflow-y-auto" style={{ maxHeight: `calc(${maxHeight} - ${searchable ? '60px' : '0px'})` }}>
             {sortedOptions.length === 0 ? (
-              <div className={cn("p-4 text-center text-base-content/40", TEXT_SIZE_MAP[inputSize])}>
+              <div className="p-4 text-center text-sm text-disabled-content">
                 {noOptionsText}
               </div>
             ) : (
@@ -273,11 +260,11 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
                       option.disabled && "opacity-50 cursor-not-allowed"
                     )}
                   >
-                    <span className={cn("text-base-content/40", TEXT_SIZE_MAP[inputSize])}>
+                    <span className="text-sm text-base-content">
                       {option.label}
                     </span>
                     {isSelected && (
-                      <Icon name="Check" size={16} className="text-base-content" />
+                      <Icon name="Check" size={16} className="text-success" />
                     )}
                   </div>
                 );
@@ -287,7 +274,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
             {onLoadMore && hasMore && <div ref={sentinelRef} className="h-4" />}
             
             {isLoading && (
-              <div className={cn("p-3 text-center text-base-content/30", TEXT_SIZE_MAP[inputSize])}>
+              <div className="p-3 text-center text-sm text-body-content">
                 Loading...
               </div>
             )}
@@ -295,10 +282,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
             {onLoadMore && hasMore && !isLoading && (
               <button
                 onClick={(e) => { e.stopPropagation(); onLoadMore(); }}
-                className={cn(
-                  "w-full p-2 text-base-content/40 hover:bg-base-2 transition-colors", 
-                  TEXT_SIZE_MAP[inputSize]
-                )}
+                className="w-full p-2 text-sm text-body-content hover:bg-base-2 transition-colors"
               >
                 {loadMoreText}
               </button>
@@ -308,14 +292,13 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
       )}
 
       {(helperText || error) && (
-        <ErrorText className={error ? "text-error" : "text-base-content/40"}>
+        <ErrorText className={error ? "text-error" : "text-body-content"}>
           {error || helperText}
         </ErrorText>
       )}
     </div>
   );
 });
-
 Dropdown.displayName = "Dropdown";
 
 export default Dropdown;

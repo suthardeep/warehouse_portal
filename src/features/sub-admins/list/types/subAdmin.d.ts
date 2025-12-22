@@ -37,10 +37,11 @@ export interface CreateSubAdminPayload {
   lastName: string;
   email: string;
   password?: string; // Optional for edit mode
+  warehouseId: string;
   customRoleIds: string[]; // Multiple roles support
   // TODO: REVERT - Make profileImageUrl required (remove ?) when ready
   profileImageUrl?: string; // Temporarily optional
-  allowSensitiveInfo: boolean;
+  role: string; // Default role field
 }
 
 // Sub-Admin List Item (API response format)
@@ -61,9 +62,11 @@ export interface SubAdminDetailsApi {
   firstName: string;
   lastName: string;
   email: string;
+  warehouseId?: string;
   customRoles: Array<{ id: string; name: string }>; // API returns customRoles array
   profileImageUrl: string | null;
   isActive: boolean;
+  allowSensitiveInfo?: boolean;
   createdAt: string;
 }
 
@@ -80,8 +83,16 @@ export type CreateSubAdminResponse = BaseApiResponse<{ id: string }>;
 export type UpdateSubAdminResponse = BaseApiResponse<null>;
 export type DeleteSubAdminResponse = BaseApiResponse<null>;
 
-// Update Payload
-export interface UpdateSubAdminPayload extends Partial<CreateSubAdminPayload> {}
+// Update Payload - excludes role field
+export interface UpdateSubAdminPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password?: string; // Optional for edit mode
+  warehouseId: string;
+  customRoleIds: string[]; // Multiple roles support
+  profileImageUrl?: string; // Temporarily optional
+}
 
 // Re-export the Zod-inferred type for backward compatibility
 export type AdminFormData = CreateAdminFormData;

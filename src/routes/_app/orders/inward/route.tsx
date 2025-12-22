@@ -1,14 +1,6 @@
-import InwardOrder from '@/features/orders/pages/inward-order'
-import { createFileRoute } from '@tanstack/react-router'
-
+import { createFileRoute } from '@tanstack/react-router';
+import ComingSoon from '@/components/empty-states/ComingSoon';
 
 export const Route = createFileRoute('/_app/orders/inward')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>
-
-    <InwardOrder></InwardOrder>
-  </div>
-}
+  component: () => <ComingSoon />,
+});

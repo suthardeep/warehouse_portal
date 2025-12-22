@@ -93,8 +93,6 @@ export const subAdminsData: SubAdmin[] = [
   },
 ];
 
-
-
 // Add this to your utils/dummyData.ts file
 
 export const logsData = [

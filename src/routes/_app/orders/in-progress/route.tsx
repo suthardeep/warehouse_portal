@@ -1,13 +1,6 @@
-import InProgress from '@/features/orders/pages/in-progress/index'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
+import ComingSoon from '@/components/empty-states/ComingSoon';
 
 export const Route = createFileRoute('/_app/orders/in-progress')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>
-
-    <InProgress></InProgress>
-  </div>
-}
+  component: () => <ComingSoon />,
+});

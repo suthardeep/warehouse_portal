@@ -32,11 +32,6 @@ const subAdminsApi = {
       Object.entries(params).filter(([_, value]) => value !== undefined)
     ) as Record<string, string | number | boolean>;
     
-    console.log('🔥 API getAllSubAdmins called with params:', params);
-    console.log('🔥 Clean params:', cleanParams);
-    console.log('🔥 API endpoint:', apiPaths.subAdmins.getAll);
-    console.log('🔥 Full URL will be:', `${import.meta.env.VITE_BACKEND_URL}${apiPaths.subAdmins.getAll}`);
-    
     return apiService({
       method: "GET",
       endpoint: apiPaths.subAdmins.getAll,

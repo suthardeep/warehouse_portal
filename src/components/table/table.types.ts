@@ -64,6 +64,13 @@ export interface InputCellConfig {
 }
 
 
+export interface PaginationConfig {
+  meta: PaginationMeta;
+  onPageChange: (page: number) => void;
+  showTotal?: boolean;
+}
+
+
 
 
 export interface FilterChip {
@@ -139,12 +146,6 @@ export interface BreadcrumbConfig {
   heading?: string;
 }
 
-export interface PaginationConfig {
-  meta: PaginationMeta;
-  onPageChange: (page: number) => void;
-  showTotal?: boolean;
-}
-
 
 
 export interface ActionMenuItem {
@@ -182,7 +183,6 @@ export interface TableProps<T = any> {
   sortable?: boolean;
   onSort?: (key: string, direction: 'asc' | 'desc') => void;
   
-  pagination?: PaginationConfig;
   
   striped?: boolean;
   hoverable?: boolean;
@@ -196,6 +196,8 @@ export interface TableProps<T = any> {
   
   showFooter?: boolean;
   footerActions?: ActionButton[];
+    pagination?: PaginationConfig;  
+
   
   expandedRowConfig?: ExpandedRowConfig<T>;
 
@@ -203,4 +205,8 @@ export interface TableProps<T = any> {
   filterChips?:FilterChip[]
 
   containsAction?:boolean
+
+  stickyPagination?: boolean;
+
+  maxHeight?: string;
 }

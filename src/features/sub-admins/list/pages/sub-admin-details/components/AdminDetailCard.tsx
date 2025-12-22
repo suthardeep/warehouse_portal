@@ -62,8 +62,8 @@ export const AdminDetailsCard: React.FC<AdminDetailsCardProps> = ({
       {/* Main Card with Header Inside */}
       <div className={cn("bg-base-1 rounded-lg border border-base-2 p-4", className)}>
         {/* Header Section - Inside the card */}
-        <div className="flex items-center justify-between px-4 pb-4  gap-x-4">
-          <h1 className="text-xl font-semibold text-base-content">{title}</h1>
+        <div className="flex items-center justify-between px-2 pb-2 gap-x-4">
+          <h1 className="text-lg font-semibold text-base-content">{title}</h1>
           <Button
             variant="ghost"
             onClick={onViewRolesClick}
@@ -83,7 +83,7 @@ export const AdminDetailsCard: React.FC<AdminDetailsCardProps> = ({
         {/* Border - Full Width */}
         <div className="-mx-4 border-t border-base-content/20"></div>
 
-        <div className="px-6 py-5">
+        <div className="px-4 py-5">
           <div className="flex items-center gap-4">
             {/* Profile Image */}
             <div className="w-16 h-16 rounded-md overflow-hidden bg-base-2 flex-shrink-0">

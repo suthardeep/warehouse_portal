@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_app/sub-admin/roles-permissions/create")
 
 function RouteComponent() {
   return (
-    <div>
+    <div className=" flex flex-col h-screen overflow-hidden" style={{ height: 'calc(100vh - 90px)' }}>
       <RolesDetails />
     </div>
   );

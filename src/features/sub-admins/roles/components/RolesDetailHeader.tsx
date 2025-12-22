@@ -52,14 +52,14 @@ export const RoleDetailsHeader: React.FC<RoleDetailsHeaderProps> = ({
             {mode === "create" ? "Create Role" : "Edit Role"}
           </h1>
 
-          <div className="flex gap-3">
+          {/* <div className="flex gap-3">
             <Button variant="ghost" onClick={onCancelClick}>
               Cancel
             </Button>
             <Button color="primary" onClick={onSaveClick}>
               {mode === "create" ? "Create" : "Save"}
             </Button>
-          </div>
+          </div> */}
         </div>
 
         <div className="border-t border-body-content/20" />
@@ -73,6 +73,7 @@ export const RoleDetailsHeader: React.FC<RoleDetailsHeaderProps> = ({
               value={editableRoleTitle}
               className="outline-base-3"
               onChange={(e) => onRoleTitleChange(e.target.value)}
+              required={true}
             />
           </div>
         </div>

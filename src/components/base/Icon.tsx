@@ -88,6 +88,9 @@ import {
   Globe,
   LucideIcon,
   LucideProps,
+  Sparkles ,
+  Rocket ,
+  Clock
 } from "lucide-react";
 
 import { customIconRegistry, type CustomIconName } from "@/assets/icons";
@@ -181,6 +184,11 @@ const lucideIconRegistry = {
   Palette,
   MapPin,
   Globe,
+   Sparkles ,
+  Rocket ,
+  Clock
+  
+  
 } satisfies Record<string, LucideIcon>;
 
 export type LucideIconName = keyof typeof lucideIconRegistry;

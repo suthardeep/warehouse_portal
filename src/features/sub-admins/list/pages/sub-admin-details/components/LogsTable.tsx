@@ -66,6 +66,8 @@ const LogsTable: React.FC<LogsTableProps> = ({
   };
 
   return (
+
+    <div className="max-h-[700px] overflow-y-auto">
     <Table<LogEntry>
       title={title}
       data={paginatedData}
@@ -93,6 +95,8 @@ const LogsTable: React.FC<LogsTableProps> = ({
         showTotal: true,
       }}
     />
+
+  </div>
   );
 };
 
