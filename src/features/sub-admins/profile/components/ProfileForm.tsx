@@ -1,7 +1,7 @@
 import React from "react";
 import { MediaPicker } from "@/components/media-picker/MediaPicker";
 import { Input } from "@/components/base/Input";
-import Dropdown from "@/components/base/DropDown";
+import Dropdown from "@/components/base/Dropdown";
 import { cn } from "@/utils/helpers";
 import { CreateAdminFormData } from "../../schemas/createAdmin.schema";
 import { useGetAllRolesQuery } from "../../roles/api/queryHooks";

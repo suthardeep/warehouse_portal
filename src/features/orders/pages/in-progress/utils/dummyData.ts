@@ -12,7 +12,7 @@ const inProgressOrders: InProgressOrder[] = [
     custorName: "BlueOrbit Global",
     orderReceived: "2025-02-08",
     lastUpdate: "2025-02-10",
-    deliveredBy: "BlueDart",
+    deliveredBy: "Custom Delivery",
     status: "QC Check"
   },
   {
@@ -36,7 +36,7 @@ const inProgressOrders: InProgressOrder[] = [
     custorName: "EverBright Traders",
     orderReceived: "2025-02-09",
     lastUpdate: "2025-02-11",
-    deliveredBy: "XpressBees",
+    deliveredBy: "Custom Delivery",
     status: "Processing"
   },
   {

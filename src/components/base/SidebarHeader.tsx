@@ -11,6 +11,7 @@ interface SidebarHeaderProps {
 const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   logo,
   logoAlt = "Logo",
+  userRole = "Vendor",
   className
 }) => {
   return (
@@ -24,7 +25,7 @@ const SidebarHeader: React.FC<SidebarHeaderProps> = ({
         className="h-11.5 w-36.5 object-contain"
       />
       <span className="ml-auto text-sm font-medium px-2.5 py-1 rounded-sm bg-primary-50 text-primary-700">
-        Warehouse
+        Admin
       </span>
     </div>
   );

@@ -1,8 +1,9 @@
+import { createFileRoute } from '@tanstack/react-router'
 import { Image } from "@/components/base/Image";
 import { Outlet } from "@tanstack/react-router";
 import authBg from "@/assets/auth/bg-left.png";
 
-export default function AuthLayout() {
+function AuthLayout() {
   return (
     <div className="h-screen w-screen relative flex ">
       <div className="xl:block hidden h-[45dvh]">
@@ -24,12 +25,8 @@ export default function AuthLayout() {
       </div>
     </div>
   );
-}import { createFileRoute } from '@tanstack/react-router'
+}
 
 export const Route = createFileRoute('/_auth/layout')({
-  component: RouteComponent,
+  component: AuthLayout,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_auth/layout"!</div>
-}

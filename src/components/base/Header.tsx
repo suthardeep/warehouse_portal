@@ -1,15 +1,18 @@
+// src/components/base/Header.tsx
 import React, { FC, JSX, useState } from "react";
-import { Icon } from "demaze-ui-lib/components";
-import { cn } from "demaze-ui-lib/utils";
+import Icon from "./Icon";
+import { cn } from "../../utils/helpers";
 import { useNavigate } from "@tanstack/react-router";
 import { getBreadcrumbs } from "@/utils/getBreadCrumbs";
 import { useAuthStore } from '@/store/useAuthStore';
+import { ROUTES } from "@/constants/routes";
 
 interface HeaderProps {
   greeting?: string;
   subtitle?: string;
   showBack?: boolean;
   onBackClick?: () => void;
+  userAvatar?: string;
   showNotification?: boolean;
 }
 
@@ -20,48 +23,61 @@ const Header: FC<HeaderProps> = ({
   onBackClick,
   showNotification = true,
 }): JSX.Element => {
-  const { user } = useAuthStore();
-  const [showNotifPanel, setShowNotifPanel] = useState(false);
-  const navigate = useNavigate();
-
-  const breadcrumbs = getBreadcrumbs();
-
-  // Get user data from store
-  const userName = user ? user.fullName : "Warehouse User";
-  const userAvatar = user?.imageUrl; 
-  
   const setOpacity = (e: React.MouseEvent<HTMLElement>, value: string) => {
     (e.currentTarget as HTMLElement).style.opacity = value;
   };
 
-return (
-    <header className="px-1">
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-0.5">
+  const navigate = useNavigate();
+  const { user } = useAuthStore();
+  const [showNotifPanel, setShowNotifPanel] = useState(false);
 
-           {breadcrumbs.length > 0 && (
-            <nav className="flex items-center gap-1 text-xl">
-              {breadcrumbs.map((crumb, index) => (
-                <React.Fragment key={index}>
-                  {index > 0 && <Icon name="ChevronRight" size={20} className="text-base-content" />}
-                  <span
-                    className={cn(
-                      "transition-opacity text-base",
-                      index === breadcrumbs.length - 1 ? "font-light" : "cursor-pointer font-light"
-                    )}
-                    style={{
-                      opacity: index === breadcrumbs.length - 1 ? 1 : 0.6,
-                    }}
-                    onClick={() => navigate({ to: crumb.path ?? "/dashboard" })}
-                    onMouseEnter={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.8")}
-                    onMouseLeave={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.6")}
-                  >
-                    {crumb.label}
-                  </span>
-                </React.Fragment>
-              ))}
-            </nav>
-          )}
+  const breadcrumbs = getBreadcrumbs();
+
+  // Get title from the last breadcrumb or fallback to Dashboard
+  const title = breadcrumbs.length > 0 ? breadcrumbs[breadcrumbs.length - 1].label : "Dashboard";
+  const isDashboard = breadcrumbs.length === 1 && title === "Dashboard";
+
+  // Get user data from store
+  const userName = user?.firstName ||  "Admin User";
+
+  return (
+    <header className="">
+      <div className="flex items-start justify-between">
+        <div className="flex flex-col gap-0.5">
+          {/* Title And Breadcrumbs */}
+          <div className="flex flex-col gap-1 justify-between">
+            <div className={cn("text-base-content font-medium text-lg", )}>
+              {title}
+            </div>
+            {breadcrumbs.length > 1 && (
+              <nav className="flex items-center gap-1">
+                {/* Increased gap and text size */}
+                {breadcrumbs.map((crumb, index) => (
+                  <React.Fragment key={index}>
+                    {index > 0 && <Icon name="ChevronRight" size={20} className="text-base-content" />}
+                    <span
+                      className={cn(
+                        "transition-opacity text-sm",
+                        index === breadcrumbs.length - 1 ? "font-light" : "cursor-pointer font-light"
+                      )}
+                      style={{
+                        opacity: index === breadcrumbs.length - 1 ? 1 : 0.6,
+                      }}
+                      onClick={() => {
+                        if (index !== breadcrumbs.length - 1 && crumb.path) {
+                          navigate({ to: crumb.path });
+                        }
+                      }}
+                      onMouseEnter={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.8")}
+                      onMouseLeave={(e) => index !== breadcrumbs.length - 1 && setOpacity(e, "0.6")}
+                    >
+                      {crumb.label}
+                    </span>
+                  </React.Fragment>
+                ))}
+              </nav>
+            )}
+          </div>
 
           {showBack && (
             <button
@@ -77,17 +93,9 @@ return (
             </button>
           )}
 
-          {greeting && (
-            <h1 className="text-base font-semibold text-primary-content-50">
-              {greeting}
-            </h1>
-          )}
+          {greeting && <h1 className="text-base font-semibold text-primary-content-50">{greeting}</h1>}
 
-          {subtitle && (
-            <p className="text-md text-primary-content-50">
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="text-md text-primary-content-50">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2">
@@ -131,26 +139,14 @@ return (
             </div>
           )}
 
-          {/* User Avatar - Updated to match admin-ui style */}
-          {userAvatar ? (
-            <img
-              src={userAvatar}
-              alt="User avatar"
-              className="w-10 h-10 rounded-xl object-cover shadow-sm hover:shadow-md transition-all cursor-pointer hover:scale-105"
-              style={{
-                border: "2px solid rgba(255, 255, 255, 0.2)",
-              }}
-            />
-          ) : (
-            <div 
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-sm hover:shadow-md transition-all cursor-pointer hover:scale-105"
-              onClick={() => navigate({ to: "/profile" })}
-            >
-              <span className="text-white font-semibold text-base">
-                {userName.charAt(0)}
-              </span>
-            </div>
-          )}
+          <div 
+            onClick={() => navigate({ to: "/profile" })}
+            className="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center hover:cursor-pointer shrink-0"
+          >
+            <span className="text-primary-600 font-semibold text-sm">
+              {userName.charAt(0)}
+            </span>
+          </div>
         </div>
       </div>
     </header>

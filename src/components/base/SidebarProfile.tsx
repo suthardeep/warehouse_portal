@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import Icon from "@/components/base/Icon";
 import { cn } from '../../utils/helpers';
-import { useNavigate } from '@tanstack/react-router';
-import { ROUTES } from '@/constants/routes';
 import { useAuthStore } from '@/store/useAuthStore';
+import { TokenUtil } from '@/utils/tokenUtil';
+import { useNavigate } from '@tanstack/react-router';
 import LogoutDialog from '../shared/LogoutDialog';
 
 interface SidebarProfileProps {
+  userName?: string;
+  userRole?: string;
+  userAvatar?: string;
   userExpanded: boolean;
   onUserExpand: (expanded: boolean) => void;
 }
@@ -18,16 +21,18 @@ const SidebarProfile: React.FC<SidebarProfileProps> = ({
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuthStore();
-
-  // Get user data from store using correct field names
-  const userName = user ? user.fullName : "Warehouse User";
-  const userRole = user?.role || "Warehouse";
-  const userAvatar = user?.imageUrl; // This might not exist in warehouse response
   
+  // Get user data from store or fallback to defaults
+  const userName = user ? `${user.firstName} ${user.lastName}` : "Admin User";
+  const userRole = user?.role || "Admin";
+  const userAvatar = user?.imageUrl;
+
   const profileMenuItems = [
-    { label: "My Profile", icon: "User", action: "profile", onClick: () => navigate({ to: ROUTES.PROFILE }) },
+    { label: "Profile", icon: "User", action: "profile", onClick: () => navigate({ to: "/profile" }) },
+
     { label: "Logout", icon: "LogOut", action: "logout", onClick: () => setIsLogoutDialogOpen(true) },
   ];
+
   return (
     <div className="sidebar-footer p-4 pt-2 relative">
       {/* Dropdown Menu - Positioned Above */}

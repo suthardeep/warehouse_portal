@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { cn } from "@/utils/helpers";
 import Icon from "../base/Icon";
-import Dropdown from "@/components/base/DropDown";
+import Dropdown from "@/components/base/Dropdown";
 import { Button } from "../base/Button";
 import { ActionButton, BreadcrumbConfig, FilterConfig } from "../table/table.types";
 
@@ -62,11 +62,11 @@ const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 <Dropdown
                   value={pendingFilters[filter.key]}
                   onChange={(value) => onFilterChange(filter.key, value)}
-                  options={[]}
                   placeholder={`Select ${filter.label}`}
                   inputSize="md"
                   variant="outlined"
                   containerClassName="w-full"
+                  options={[]}
                 />
               </div>
             ))}

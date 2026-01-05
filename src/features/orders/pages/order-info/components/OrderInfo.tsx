@@ -4,6 +4,7 @@ import { Button } from '@/components/base/Button';
 import { ActionMenuItem, ColumnDef } from '@/components/table/table.types';
 import { OrderInfoCard } from './OrderInfoCard';
 import { Table } from '@/components/table/Table';
+import { ConfirmShipmentModal, CancelProductModal, TransferProductModal } from '../../../components/modals';
 
 interface Product {
   id: string;
@@ -23,8 +24,15 @@ interface OrderDetailsPageProps {
   className?: string;
 }
 
-export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className }) => {
+export const OrderDetails: React.FC<OrderDetailsPageProps> = ({ className }) => {
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
+  
+  // Modal states
+  const [confirmShipmentModalOpen, setConfirmShipmentModalOpen] = useState(false);
+  const [cancelProductModalOpen, setCancelProductModalOpen] = useState(false);
+  const [transferProductModalOpen, setTransferProductModalOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
+  const [modalType, setModalType] = useState<'confirmed' | 'remaining'>('confirmed');
 
   const products: Product[] = [
     {
@@ -170,6 +178,56 @@ export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className })
     }
   ];
 
+  // Convert local Product to Modal Product format
+  const convertToModalProduct = (product: Product) => ({
+    id: product.id,
+    orderId: product.orderId,
+    productName: product.productName,
+    productCode: product.sku,
+    productImage: product.imageUrl,
+    category: product.category,
+    location: product.location,
+    expiryDate: product.expiryDate,
+    quantity: product.qty,
+    vendor: product.vendor,
+    origin: product.origin
+  });
+
+  // Separate products into confirmed and remaining based on selection
+  const confirmedProducts = products.filter(product => selectedRows.has(product.id)).map(convertToModalProduct);
+  const remainingProducts = products.filter(product => !selectedRows.has(product.id)).map(convertToModalProduct);
+
+  // Handler functions
+  const handleConfirmShipment = (type: 'confirmed' | 'remaining') => {
+    setModalType(type);
+    setConfirmShipmentModalOpen(true);
+  };
+
+  const handleCancelProduct = (product: Product) => {
+    setSelectedProduct(convertToModalProduct(product));
+    setCancelProductModalOpen(true);
+  };
+
+  const handleTransferProduct = (product: Product) => {
+    setSelectedProduct(convertToModalProduct(product));
+    setTransferProductModalOpen(true);
+  };
+
+  const handleConfirmShipmentSubmit = (products: any[]) => {
+    console.log('Confirming shipment for products:', products);
+    // Handle shipment confirmation logic here
+  };
+
+  const handleCancelProductSubmit = (productId: string, reason: string, details: string) => {
+    console.log('Cancelling product:', { productId, reason, details });
+    // Handle product cancellation logic here
+  };
+
+  const handleTransferProductSubmit = (productId: string, reason: string, details: string) => {
+    console.log('Transferring product:', { productId, reason, details });
+    // Handle product transfer logic here
+  };
+
   // Row actions (three dots menu)
   const rowActions: ActionMenuItem[] = [
     {
@@ -178,15 +236,14 @@ export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className })
       onClick: (row) => console.log('View:', row)
     },
     {
-      label: 'Edit',
-      icon: 'Edit',
-      onClick: (row) => console.log('Edit:', row)
+      label: 'Cancel',
+      icon: 'X',
+      onClick: (row) => handleCancelProduct(row)
     },
     {
-      label: 'Delete',
-      icon: 'Trash2',
-      variant: 'danger',
-      onClick: (row) => console.log('Delete:', row)
+      label: 'Transfer',
+      icon: 'ArrowRight',
+      onClick: (row) => handleTransferProduct(row)
     }
   ];
 
@@ -196,12 +253,20 @@ export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className })
   };
 
   const handleConfirm = () => {
-    console.log('Confirmed:', Array.from(selectedRows));
+    if (selectedRows.size > 0) {
+      handleConfirmShipment('confirmed');
+    }
+  };
+
+  const handleReadyToShip = () => {
+    if (selectedRows.size > 0) {
+      handleConfirmShipment('confirmed');
+    }
   };
 
   return (
     <div className={cn("min-h-screen bg-base-2", className)}>
-      <div className="p-6 space-y-6">
+      <div className=" space-y-6">
         <OrderInfoCard
           customerName="Darmesh Mehta"
           phoneNumber="+91 9*********"
@@ -232,11 +297,11 @@ export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className })
               actions={[
                 {
                     label:'Ready To Ship' ,
-                    variant:'outlined' ,
-                    className:''
+                    variant:'outline' ,
+                    className:'',
+                    onClick: handleReadyToShip,
+                    disabled: selectedRows.size === 0
                 }
-            
-
               ]}
             />
           </div>
@@ -255,15 +320,51 @@ export const OrderDetailsPage: React.FC<OrderDetailsPageProps> = ({ className })
               size="md"
               onClick={handleConfirm}
               className="bg-primary text-primary-content"
+              disabled={selectedRows.size === 0}
             >
               Confirm
             </Button>
           </div>
         </div>
       </div>
+
+      {/* Modals */}
+      <ConfirmShipmentModal
+        isOpen={confirmShipmentModalOpen}
+        onClose={() => setConfirmShipmentModalOpen(false)}
+        orderId="123456"
+        confirmedProducts={confirmedProducts}
+        remainingProducts={remainingProducts}
+        onConfirm={handleConfirmShipmentSubmit}
+        type={modalType}
+      />
+
+      {selectedProduct && (
+        <>
+          <CancelProductModal
+            isOpen={cancelProductModalOpen}
+            onClose={() => {
+              setCancelProductModalOpen(false);
+              setSelectedProduct(null);
+            }}
+            product={selectedProduct}
+            onCancel={handleCancelProductSubmit}
+          />
+
+          <TransferProductModal
+            isOpen={transferProductModalOpen}
+            onClose={() => {
+              setTransferProductModalOpen(false);
+              setSelectedProduct(null);
+            }}
+            product={selectedProduct}
+            onTransfer={handleTransferProductSubmit}
+          />
+        </>
+      )}
     </div>
   );
 };
 
 
-export default OrderDetailsPage;
+export default OrderDetails;

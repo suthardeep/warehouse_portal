@@ -1,97 +1,34 @@
-import { cn } from "@/utils/helpers";
-import React from "react";
-import Icon from "./Icon";
+import { ReactNode } from "react";
 
-import type { IconName } from "./Icon";
-
-export interface StatCardProps {
-  title: string;
-  value: string | number;
-  iconName?: IconName;
-  iconColor?: string;
-  iconBgColor?: string;
-  trend?: {
-    value: string | number;
-    label?: string;
-    isPositive?: boolean;
-  };
-  subtitle?: string;
-  className?: string;
-  iconSize?: number;
-  valueClassName?: string;
-  titleClassName?: string;
+interface StatCardProps {
+  title: string | number;
+  icon: ReactNode;
+  subTitle?: string;
 }
 
-const StatCard: React.FC<StatCardProps> = ({
-  title,
-  value,
-  iconName,
-  iconColor = "text-primary-600",
-  iconBgColor = "bg-primary-100",
-  trend,
-  subtitle,
-  className,
-  iconSize = 24,
-  valueClassName,
-  titleClassName,
-}) => {
+const StatCard: React.FC<StatCardProps> = (props) => {
+  const { title, icon, subTitle } = props;
+  // const Icon = icon ? icon : null;
+
   return (
-    <div className={cn("flex items-start gap-4", className)}>
-      {iconName && (
-        <div
-          className={cn(
-            "flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg",
-            iconBgColor
-          )}
-        >
-          <Icon name={iconName} size={iconSize} className={iconColor} />
-        </div>
-      )}
-      
-      <div className="flex-1 space-y-1">
-        <p className={cn("text-sm text-body-content", titleClassName)}>
-          {title}
-        </p>
-        <p className={cn("text-3xl font-bold text-base-content", valueClassName)}>
-          {value}
-        </p>
-        
-        {(trend || subtitle) && (
-          <div className="flex items-center gap-2">
-            {trend && (
-              <>
-                <Icon
-                  name="TrendingUp"
-                  size={16}
-                  className={cn(
-                    trend.isPositive !== false ? "text-success" : "text-error"
-                  )}
-                />
-                <span
-                  className={cn(
-                    "text-sm font-medium",
-                    trend.isPositive !== false ? "text-success" : "text-error"
-                  )}
-                >
-                  {trend.value}
-                </span>
-                {trend.label && (
-                  <span className="text-sm text-disabled-content">
-                    {trend.label}
-                  </span>
-                )}
-              </>
-            )}
-            {subtitle && !trend && (
-              <span className="text-sm text-disabled-content">{subtitle}</span>
-            )}
-          </div>
+    <div className="bg-neutral-content/50 border-neutral-content dark:bg-base-3 dark:border-base-3 flex justify-between overflow-hidden rounded-2xl border">
+      <div className="px-5 py-3.5">
+        <h5 className="text-base-3 dark:text-primary-100 font-semibold">
+          {" "}
+          {title}{" "}
+        </h5>
+        {subTitle && (
+          <p className="text-base-2 dark:text-neutral-content"> {subTitle} </p>
         )}
       </div>
+      {icon && (
+        <div className="fall bg-primary-50 dark:bg-primary-600/50 h-full w-20">
+          {/* {<Icon className="text-primary-500 dark:text-primary-200" />} */}
+          {icon}
+        </div>
+      )}
     </div>
   );
 };
 
-StatCard.displayName = "StatCard";
-
-export { StatCard };
+export default StatCard;

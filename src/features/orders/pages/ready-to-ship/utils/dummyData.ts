@@ -1,3 +1,12 @@
+interface ReadyToShipOrder {
+  sku: string;
+  customerName: string;
+  receivedDate: string;
+  paymentType: string;
+  location: string;
+  amount: string;
+}
+
 const readyToShipOrders: ReadyToShipOrder[] = [
   {
     sku: "10032441",
@@ -82,3 +91,4 @@ const readyToShipOrders: ReadyToShipOrder[] = [
 ];
 
 export default readyToShipOrders;
+export type { ReadyToShipOrder };

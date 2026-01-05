@@ -5,7 +5,7 @@ import { getStatusColor } from "@/utils/getStatusColor";
 import { cn } from "demaze-ui-lib/utils";
 
 interface BadgeCellProps extends BadgeCellConfig {
-  value: string;
+  value: string | null | undefined;
   className?: string;
 }
 
@@ -23,15 +23,12 @@ export const BadgeCell: React.FC<BadgeCellProps> = ({
 }) => {
   let chipColor: ChipColor;
 
+  // Handle null/undefined values
+  const displayValue = value || "N/A";
 
-  console.log("colorMap" , colorMap , value)
-  
-  if (colorMap && colorMap[value]) {
-
+  if (colorMap && value && colorMap[value]) {
     const mappedValue = colorMap[value];
 
-
-    
     if (VALID_CHIP_COLORS.has(mappedValue as ChipColor)) {
       chipColor = mappedValue as ChipColor;
     } else {
@@ -44,18 +41,16 @@ export const BadgeCell: React.FC<BadgeCellProps> = ({
   }
 
   return (
-    <Chip
-      label={value}
-      color={chipColor}
-      className={cn(
-        variant === "outlined"
-          ? "border border-current bg-transparen"
-          : variant === "filled"
-            ? "!text-white"
-            : "",
-            "rounded-sm text-[11px] px-2 py-0.5 font-medium" ,
-        className
-      )}
-    />
+    <div className="flex items-center justify-center">
+      <Chip
+        label={displayValue}
+        color={chipColor}
+        className={cn(
+          "rounded-md px-3 py-1.5",
+          className
+        )}
+        labelClassName="text-xs font-medium"
+      />
+    </div>
   );
 };

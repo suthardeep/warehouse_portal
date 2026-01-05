@@ -1,4 +1,4 @@
-import { cn } from "demaze-ui-lib/utils";
+import { cn } from "@/utils/helpers";
 import type { ReactNode } from "react";
 
 interface ErrorTextProps {
@@ -15,3 +15,5 @@ const ErrorText: React.FC<ErrorTextProps> = (props) => {
 };
 
 export default ErrorText;
+
+export {ErrorText}

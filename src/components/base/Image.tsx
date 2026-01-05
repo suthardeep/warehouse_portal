@@ -1,6 +1,6 @@
 import { useMediaDialogStore } from "@/store/useMediaDialogStore";
 import React, { useState, forwardRef } from "react";
-import { Icon } from "demaze-ui-lib/components";
+import Icon from "./Icon";
 
 // ============================================================================
 // BASE IMAGE COMPONENT - Lightweight, use everywhere

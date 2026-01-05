@@ -1,6 +1,7 @@
 import React, { forwardRef } from "react";
-import { cn } from "demaze-ui-lib/utils";
-import { Icon } from "demaze-ui-lib/components";
+import { cn } from "../../utils/helpers";
+import Icon from "./Icon";
+import type { LucideIconName } from "./Icon";
 
 export type ChipColor =
   | "gray"
@@ -11,7 +12,7 @@ export type ChipColor =
   | "orange"
   | "green"
   | "teal"
-  | "pink" 
+  | "pink"
   | "indigo"
   | "sky";
 
@@ -19,8 +20,12 @@ interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
   label: string | number | React.ReactNode;
   color?: ChipColor;
   className?: string;
+  labelClassName?: string;
   isCollapsible?: boolean;
   onCollapse?: (e: any) => void;
+  closeIcon?: LucideIconName;
+  iconClassName?: string;
+  iconStrokeWidth?: number;
 }
 
 const colorMap: Record<ChipColor, { bg: string; text: string }> = {
@@ -76,8 +81,12 @@ const Chip = forwardRef<HTMLDivElement, ChipProps>(
       label,
       color = "gray",
       className = "",
+      labelClassName = "",
       isCollapsible = false,
       onCollapse,
+      closeIcon = "X",
+      iconClassName = "",
+      iconStrokeWidth = 1.2,
       ...props
     },
     ref,
@@ -96,14 +105,14 @@ const Chip = forwardRef<HTMLDivElement, ChipProps>(
         )}
         {...props}
       >
-        <span className={cn("text-xs font-semibold", text , className)}>{label}</span>
+        <p className={cn("text-xs font-semibold", text, labelClassName)}>{label}</p>
         {isCollapsible && (
           <Icon
-            name="X"
+            name={closeIcon}
             size={16}
             onClick={onCollapse}
-            className="ml-1 cursor-pointer"
-            strokeWidth={1.2}
+            className={cn("ml-1 cursor-pointer", iconClassName)}
+            strokeWidth={iconStrokeWidth}
           />
         )}
       </div>

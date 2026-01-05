@@ -1,6 +1,6 @@
 import { cn } from "@/utils/helpers";
 import {Icon, IconName } from "./Icon";
-import  {Tooltip}  from "./Tooltip";
+import { Tooltip } from "./Tooltip";
 import { ReactNode } from "react";
 
 interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {

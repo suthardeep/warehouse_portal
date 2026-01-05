@@ -1,4 +1,4 @@
-import Button from "@/components/base/Button";
+import {Button} from "@/components/base/Button";
 import Icon from "@/components/base/Icon";
 import { Input } from "@/components/base/Input";
 import React, { useState } from "react";

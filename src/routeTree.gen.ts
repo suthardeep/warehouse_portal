@@ -24,23 +24,39 @@ import { Route as AppDashboardRouteRouteImport } from './routes/_app/dashboard/r
 import { Route as AppAlertsRouteRouteImport } from './routes/_app/alerts/route'
 import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
 import { Route as AppSubAdminIndexRouteImport } from './routes/_app/sub-admin/index'
+import { Route as AppPaymentsIndexRouteImport } from './routes/_app/payments/index'
 import { Route as AppInventoryIndexRouteImport } from './routes/_app/inventory/index'
+import { Route as AppDeliveryStaffIndexRouteImport } from './routes/_app/delivery-staff/index'
 import { Route as AppInventorySlugRouteImport } from './routes/_app/inventory/$slug'
 import { Route as AppSubAdminSubAdminDetailsRouteRouteImport } from './routes/_app/sub-admin/sub-admin-details/route'
 import { Route as AppSubAdminRolesPermissionsRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/route'
 import { Route as AppSubAdminCreateAdminRouteRouteImport } from './routes/_app/sub-admin/create-admin/route'
+import { Route as AppPaymentsDepositCashRouteRouteImport } from './routes/_app/payments/deposit-cash/route'
 import { Route as AppOrdersReadyToShipRouteRouteImport } from './routes/_app/orders/ready-to-ship/route'
 import { Route as AppOrdersOrderInfoRouteRouteImport } from './routes/_app/orders/order-info/route'
 import { Route as AppOrdersNewOrdersRouteRouteImport } from './routes/_app/orders/new-orders/route'
-import { Route as AppOrdersInwardRouteRouteImport } from './routes/_app/orders/inward/route'
 import { Route as AppOrdersInProgressRouteRouteImport } from './routes/_app/orders/in-progress/route'
 import { Route as AppOrdersDeliveredRouteRouteImport } from './routes/_app/orders/delivered/route'
 import { Route as AppOrdersCustomDeliveryRouteRouteImport } from './routes/_app/orders/custom-delivery/route'
+import { Route as AppDeliveryStaffStaffIdRouteRouteImport } from './routes/_app/delivery-staff/$staffId/route'
 import { Route as AppSubAdminRolesPermissionsIndexRouteImport } from './routes/_app/sub-admin/roles-permissions/index'
+import { Route as AppOrdersReadyToShipIndexRouteImport } from './routes/_app/orders/ready-to-ship/index'
+import { Route as AppOrdersInwardOrdersIndexRouteImport } from './routes/_app/orders/inward-orders/index'
+import { Route as AppOrdersInProgressIndexRouteImport } from './routes/_app/orders/in-progress/index'
+import { Route as AppDeliveryStaffCreateIndexRouteImport } from './routes/_app/delivery-staff/create/index'
 import { Route as AppSubAdminSubAdminDetailsIdRouteRouteImport } from './routes/_app/sub-admin/sub-admin-details/$id/route'
 import { Route as AppSubAdminRolesPermissionsCreateRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/create/route'
 import { Route as AppSubAdminRolesPermissionsIdRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/$id/route'
+import { Route as AppOrdersReadyToShipShipmentRouteRouteImport } from './routes/_app/orders/ready-to-ship/shipment/route'
+import { Route as AppOrdersReadyToShipCustomDeliveryRouteRouteImport } from './routes/_app/orders/ready-to-ship/custom-delivery/route'
+import { Route as AppOrdersReadyToShipOrderIdRouteRouteImport } from './routes/_app/orders/ready-to-ship/$orderId/route'
+import { Route as AppOrdersOrderInfoOrderIdRouteRouteImport } from './routes/_app/orders/order-info/$orderId/route'
+import { Route as AppOrdersInwardOrdersDetailsRouteRouteImport } from './routes/_app/orders/inward-orders/details/route'
+import { Route as AppOrdersInProgressCustomDeliveryRouteRouteImport } from './routes/_app/orders/in-progress/custom-delivery/route'
+import { Route as AppOrdersInProgressOrderIdRouteRouteImport } from './routes/_app/orders/in-progress/$orderId/route'
+import { Route as AppOrdersReadyToShipShipmentIndexRouteImport } from './routes/_app/orders/ready-to-ship/shipment/index'
 import { Route as AppSubAdminRolesPermissionsIdEditRouteRouteImport } from './routes/_app/sub-admin/roles-permissions/$id/edit/route'
+import { Route as AppOrdersInwardOrdersDetailsOrderIdRouteRouteImport } from './routes/_app/orders/inward-orders/details/$orderId/route'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
@@ -115,10 +131,20 @@ const AppSubAdminIndexRoute = AppSubAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppSubAdminRouteRoute,
 } as any)
+const AppPaymentsIndexRoute = AppPaymentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppPaymentsRouteRoute,
+} as any)
 const AppInventoryIndexRoute = AppInventoryIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppInventoryRouteRoute,
+} as any)
+const AppDeliveryStaffIndexRoute = AppDeliveryStaffIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppDeliveryStaffRouteRoute,
 } as any)
 const AppInventorySlugRoute = AppInventorySlugRouteImport.update({
   id: '/$slug',
@@ -143,6 +169,12 @@ const AppSubAdminCreateAdminRouteRoute =
     path: '/create-admin',
     getParentRoute: () => AppSubAdminRouteRoute,
   } as any)
+const AppPaymentsDepositCashRouteRoute =
+  AppPaymentsDepositCashRouteRouteImport.update({
+    id: '/deposit-cash',
+    path: '/deposit-cash',
+    getParentRoute: () => AppPaymentsRouteRoute,
+  } as any)
 const AppOrdersReadyToShipRouteRoute =
   AppOrdersReadyToShipRouteRouteImport.update({
     id: '/orders/ready-to-ship',
@@ -157,11 +189,6 @@ const AppOrdersOrderInfoRouteRoute = AppOrdersOrderInfoRouteRouteImport.update({
 const AppOrdersNewOrdersRouteRoute = AppOrdersNewOrdersRouteRouteImport.update({
   id: '/orders/new-orders',
   path: '/orders/new-orders',
-  getParentRoute: () => AppRouteRoute,
-} as any)
-const AppOrdersInwardRouteRoute = AppOrdersInwardRouteRouteImport.update({
-  id: '/orders/inward',
-  path: '/orders/inward',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppOrdersInProgressRouteRoute =
@@ -181,11 +208,41 @@ const AppOrdersCustomDeliveryRouteRoute =
     path: '/orders/custom-delivery',
     getParentRoute: () => AppRouteRoute,
   } as any)
+const AppDeliveryStaffStaffIdRouteRoute =
+  AppDeliveryStaffStaffIdRouteRouteImport.update({
+    id: '/$staffId',
+    path: '/$staffId',
+    getParentRoute: () => AppDeliveryStaffRouteRoute,
+  } as any)
 const AppSubAdminRolesPermissionsIndexRoute =
   AppSubAdminRolesPermissionsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AppSubAdminRolesPermissionsRouteRoute,
+  } as any)
+const AppOrdersReadyToShipIndexRoute =
+  AppOrdersReadyToShipIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppOrdersReadyToShipRouteRoute,
+  } as any)
+const AppOrdersInwardOrdersIndexRoute =
+  AppOrdersInwardOrdersIndexRouteImport.update({
+    id: '/orders/inward-orders/',
+    path: '/orders/inward-orders/',
+    getParentRoute: () => AppRouteRoute,
+  } as any)
+const AppOrdersInProgressIndexRoute =
+  AppOrdersInProgressIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppOrdersInProgressRouteRoute,
+  } as any)
+const AppDeliveryStaffCreateIndexRoute =
+  AppDeliveryStaffCreateIndexRouteImport.update({
+    id: '/create/',
+    path: '/create/',
+    getParentRoute: () => AppDeliveryStaffRouteRoute,
   } as any)
 const AppSubAdminSubAdminDetailsIdRouteRoute =
   AppSubAdminSubAdminDetailsIdRouteRouteImport.update({
@@ -205,73 +262,154 @@ const AppSubAdminRolesPermissionsIdRouteRoute =
     path: '/$id',
     getParentRoute: () => AppSubAdminRolesPermissionsRouteRoute,
   } as any)
+const AppOrdersReadyToShipShipmentRouteRoute =
+  AppOrdersReadyToShipShipmentRouteRouteImport.update({
+    id: '/shipment',
+    path: '/shipment',
+    getParentRoute: () => AppOrdersReadyToShipRouteRoute,
+  } as any)
+const AppOrdersReadyToShipCustomDeliveryRouteRoute =
+  AppOrdersReadyToShipCustomDeliveryRouteRouteImport.update({
+    id: '/custom-delivery',
+    path: '/custom-delivery',
+    getParentRoute: () => AppOrdersReadyToShipRouteRoute,
+  } as any)
+const AppOrdersReadyToShipOrderIdRouteRoute =
+  AppOrdersReadyToShipOrderIdRouteRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => AppOrdersReadyToShipRouteRoute,
+  } as any)
+const AppOrdersOrderInfoOrderIdRouteRoute =
+  AppOrdersOrderInfoOrderIdRouteRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => AppOrdersOrderInfoRouteRoute,
+  } as any)
+const AppOrdersInwardOrdersDetailsRouteRoute =
+  AppOrdersInwardOrdersDetailsRouteRouteImport.update({
+    id: '/orders/inward-orders/details',
+    path: '/orders/inward-orders/details',
+    getParentRoute: () => AppRouteRoute,
+  } as any)
+const AppOrdersInProgressCustomDeliveryRouteRoute =
+  AppOrdersInProgressCustomDeliveryRouteRouteImport.update({
+    id: '/custom-delivery',
+    path: '/custom-delivery',
+    getParentRoute: () => AppOrdersInProgressRouteRoute,
+  } as any)
+const AppOrdersInProgressOrderIdRouteRoute =
+  AppOrdersInProgressOrderIdRouteRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => AppOrdersInProgressRouteRoute,
+  } as any)
+const AppOrdersReadyToShipShipmentIndexRoute =
+  AppOrdersReadyToShipShipmentIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppOrdersReadyToShipShipmentRouteRoute,
+  } as any)
 const AppSubAdminRolesPermissionsIdEditRouteRoute =
   AppSubAdminRolesPermissionsIdEditRouteRouteImport.update({
     id: '/edit',
     path: '/edit',
     getParentRoute: () => AppSubAdminRolesPermissionsIdRouteRoute,
   } as any)
+const AppOrdersInwardOrdersDetailsOrderIdRouteRoute =
+  AppOrdersInwardOrdersDetailsOrderIdRouteRouteImport.update({
+    id: '/$orderId',
+    path: '/$orderId',
+    getParentRoute: () => AppOrdersInwardOrdersDetailsRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/alerts': typeof AppAlertsRouteRoute
   '/dashboard': typeof AppDashboardRouteRoute
-  '/delivery-staff': typeof AppDeliveryStaffRouteRoute
+  '/delivery-staff': typeof AppDeliveryStaffRouteRouteWithChildren
   '/inventory': typeof AppInventoryRouteRouteWithChildren
-  '/payments': typeof AppPaymentsRouteRoute
+  '/payments': typeof AppPaymentsRouteRouteWithChildren
   '/profile': typeof AppProfileRouteRoute
   '/shipments': typeof AppShipmentsRouteRoute
   '/sub-admin': typeof AppSubAdminRouteRouteWithChildren
   '/vendors': typeof AppVendorsRouteRoute
   '/layout': typeof AuthLayoutRoute
   '/': typeof AuthIndexRoute
+  '/delivery-staff/$staffId': typeof AppDeliveryStaffStaffIdRouteRoute
   '/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
-  '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
-  '/orders/inward': typeof AppOrdersInwardRouteRoute
+  '/orders/in-progress': typeof AppOrdersInProgressRouteRouteWithChildren
   '/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
-  '/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
-  '/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/orders/order-info': typeof AppOrdersOrderInfoRouteRouteWithChildren
+  '/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRouteWithChildren
+  '/payments/deposit-cash': typeof AppPaymentsDepositCashRouteRoute
   '/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
   '/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsRouteRouteWithChildren
   '/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
   '/inventory/$slug': typeof AppInventorySlugRoute
+  '/delivery-staff/': typeof AppDeliveryStaffIndexRoute
   '/inventory/': typeof AppInventoryIndexRoute
+  '/payments/': typeof AppPaymentsIndexRoute
   '/sub-admin/': typeof AppSubAdminIndexRoute
   '/login': typeof AuthLoginIndexRoute
+  '/orders/in-progress/$orderId': typeof AppOrdersInProgressOrderIdRouteRoute
+  '/orders/in-progress/custom-delivery': typeof AppOrdersInProgressCustomDeliveryRouteRoute
+  '/orders/inward-orders/details': typeof AppOrdersInwardOrdersDetailsRouteRouteWithChildren
+  '/orders/order-info/$orderId': typeof AppOrdersOrderInfoOrderIdRouteRoute
+  '/orders/ready-to-ship/$orderId': typeof AppOrdersReadyToShipOrderIdRouteRoute
+  '/orders/ready-to-ship/custom-delivery': typeof AppOrdersReadyToShipCustomDeliveryRouteRoute
+  '/orders/ready-to-ship/shipment': typeof AppOrdersReadyToShipShipmentRouteRouteWithChildren
   '/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
   '/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
   '/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/delivery-staff/create': typeof AppDeliveryStaffCreateIndexRoute
+  '/orders/in-progress/': typeof AppOrdersInProgressIndexRoute
+  '/orders/inward-orders': typeof AppOrdersInwardOrdersIndexRoute
+  '/orders/ready-to-ship/': typeof AppOrdersReadyToShipIndexRoute
   '/sub-admin/roles-permissions/': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/orders/inward-orders/details/$orderId': typeof AppOrdersInwardOrdersDetailsOrderIdRouteRoute
   '/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
+  '/orders/ready-to-ship/shipment/': typeof AppOrdersReadyToShipShipmentIndexRoute
 }
 export interface FileRoutesByTo {
   '/alerts': typeof AppAlertsRouteRoute
   '/dashboard': typeof AppDashboardRouteRoute
-  '/delivery-staff': typeof AppDeliveryStaffRouteRoute
-  '/payments': typeof AppPaymentsRouteRoute
   '/profile': typeof AppProfileRouteRoute
   '/shipments': typeof AppShipmentsRouteRoute
   '/vendors': typeof AppVendorsRouteRoute
   '/layout': typeof AuthLayoutRoute
   '/': typeof AuthIndexRoute
+  '/delivery-staff/$staffId': typeof AppDeliveryStaffStaffIdRouteRoute
   '/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/orders/delivered': typeof AppOrdersDeliveredRouteRoute
-  '/orders/in-progress': typeof AppOrdersInProgressRouteRoute
-  '/orders/inward': typeof AppOrdersInwardRouteRoute
   '/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
-  '/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
-  '/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/orders/order-info': typeof AppOrdersOrderInfoRouteRouteWithChildren
+  '/payments/deposit-cash': typeof AppPaymentsDepositCashRouteRoute
   '/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
   '/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
   '/inventory/$slug': typeof AppInventorySlugRoute
+  '/delivery-staff': typeof AppDeliveryStaffIndexRoute
   '/inventory': typeof AppInventoryIndexRoute
+  '/payments': typeof AppPaymentsIndexRoute
   '/sub-admin': typeof AppSubAdminIndexRoute
   '/login': typeof AuthLoginIndexRoute
+  '/orders/in-progress/$orderId': typeof AppOrdersInProgressOrderIdRouteRoute
+  '/orders/in-progress/custom-delivery': typeof AppOrdersInProgressCustomDeliveryRouteRoute
+  '/orders/inward-orders/details': typeof AppOrdersInwardOrdersDetailsRouteRouteWithChildren
+  '/orders/order-info/$orderId': typeof AppOrdersOrderInfoOrderIdRouteRoute
+  '/orders/ready-to-ship/$orderId': typeof AppOrdersReadyToShipOrderIdRouteRoute
+  '/orders/ready-to-ship/custom-delivery': typeof AppOrdersReadyToShipCustomDeliveryRouteRoute
   '/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
   '/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
   '/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/delivery-staff/create': typeof AppDeliveryStaffCreateIndexRoute
+  '/orders/in-progress': typeof AppOrdersInProgressIndexRoute
+  '/orders/inward-orders': typeof AppOrdersInwardOrdersIndexRoute
+  '/orders/ready-to-ship': typeof AppOrdersReadyToShipIndexRoute
   '/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/orders/inward-orders/details/$orderId': typeof AppOrdersInwardOrdersDetailsOrderIdRouteRoute
   '/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
+  '/orders/ready-to-ship/shipment': typeof AppOrdersReadyToShipShipmentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -279,34 +417,50 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteRouteWithChildren
   '/_app/alerts': typeof AppAlertsRouteRoute
   '/_app/dashboard': typeof AppDashboardRouteRoute
-  '/_app/delivery-staff': typeof AppDeliveryStaffRouteRoute
+  '/_app/delivery-staff': typeof AppDeliveryStaffRouteRouteWithChildren
   '/_app/inventory': typeof AppInventoryRouteRouteWithChildren
-  '/_app/payments': typeof AppPaymentsRouteRoute
+  '/_app/payments': typeof AppPaymentsRouteRouteWithChildren
   '/_app/profile': typeof AppProfileRouteRoute
   '/_app/shipments': typeof AppShipmentsRouteRoute
   '/_app/sub-admin': typeof AppSubAdminRouteRouteWithChildren
   '/_app/vendors': typeof AppVendorsRouteRoute
   '/_auth/layout': typeof AuthLayoutRoute
   '/_auth/': typeof AuthIndexRoute
+  '/_app/delivery-staff/$staffId': typeof AppDeliveryStaffStaffIdRouteRoute
   '/_app/orders/custom-delivery': typeof AppOrdersCustomDeliveryRouteRoute
   '/_app/orders/delivered': typeof AppOrdersDeliveredRouteRoute
-  '/_app/orders/in-progress': typeof AppOrdersInProgressRouteRoute
-  '/_app/orders/inward': typeof AppOrdersInwardRouteRoute
+  '/_app/orders/in-progress': typeof AppOrdersInProgressRouteRouteWithChildren
   '/_app/orders/new-orders': typeof AppOrdersNewOrdersRouteRoute
-  '/_app/orders/order-info': typeof AppOrdersOrderInfoRouteRoute
-  '/_app/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRoute
+  '/_app/orders/order-info': typeof AppOrdersOrderInfoRouteRouteWithChildren
+  '/_app/orders/ready-to-ship': typeof AppOrdersReadyToShipRouteRouteWithChildren
+  '/_app/payments/deposit-cash': typeof AppPaymentsDepositCashRouteRoute
   '/_app/sub-admin/create-admin': typeof AppSubAdminCreateAdminRouteRoute
   '/_app/sub-admin/roles-permissions': typeof AppSubAdminRolesPermissionsRouteRouteWithChildren
   '/_app/sub-admin/sub-admin-details': typeof AppSubAdminSubAdminDetailsRouteRouteWithChildren
   '/_app/inventory/$slug': typeof AppInventorySlugRoute
+  '/_app/delivery-staff/': typeof AppDeliveryStaffIndexRoute
   '/_app/inventory/': typeof AppInventoryIndexRoute
+  '/_app/payments/': typeof AppPaymentsIndexRoute
   '/_app/sub-admin/': typeof AppSubAdminIndexRoute
   '/_auth/login/': typeof AuthLoginIndexRoute
+  '/_app/orders/in-progress/$orderId': typeof AppOrdersInProgressOrderIdRouteRoute
+  '/_app/orders/in-progress/custom-delivery': typeof AppOrdersInProgressCustomDeliveryRouteRoute
+  '/_app/orders/inward-orders/details': typeof AppOrdersInwardOrdersDetailsRouteRouteWithChildren
+  '/_app/orders/order-info/$orderId': typeof AppOrdersOrderInfoOrderIdRouteRoute
+  '/_app/orders/ready-to-ship/$orderId': typeof AppOrdersReadyToShipOrderIdRouteRoute
+  '/_app/orders/ready-to-ship/custom-delivery': typeof AppOrdersReadyToShipCustomDeliveryRouteRoute
+  '/_app/orders/ready-to-ship/shipment': typeof AppOrdersReadyToShipShipmentRouteRouteWithChildren
   '/_app/sub-admin/roles-permissions/$id': typeof AppSubAdminRolesPermissionsIdRouteRouteWithChildren
   '/_app/sub-admin/roles-permissions/create': typeof AppSubAdminRolesPermissionsCreateRouteRoute
   '/_app/sub-admin/sub-admin-details/$id': typeof AppSubAdminSubAdminDetailsIdRouteRoute
+  '/_app/delivery-staff/create/': typeof AppDeliveryStaffCreateIndexRoute
+  '/_app/orders/in-progress/': typeof AppOrdersInProgressIndexRoute
+  '/_app/orders/inward-orders/': typeof AppOrdersInwardOrdersIndexRoute
+  '/_app/orders/ready-to-ship/': typeof AppOrdersReadyToShipIndexRoute
   '/_app/sub-admin/roles-permissions/': typeof AppSubAdminRolesPermissionsIndexRoute
+  '/_app/orders/inward-orders/details/$orderId': typeof AppOrdersInwardOrdersDetailsOrderIdRouteRoute
   '/_app/sub-admin/roles-permissions/$id/edit': typeof AppSubAdminRolesPermissionsIdEditRouteRoute
+  '/_app/orders/ready-to-ship/shipment/': typeof AppOrdersReadyToShipShipmentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,54 +476,81 @@ export interface FileRouteTypes {
     | '/vendors'
     | '/layout'
     | '/'
+    | '/delivery-staff/$staffId'
     | '/orders/custom-delivery'
     | '/orders/delivered'
     | '/orders/in-progress'
-    | '/orders/inward'
     | '/orders/new-orders'
     | '/orders/order-info'
     | '/orders/ready-to-ship'
+    | '/payments/deposit-cash'
     | '/sub-admin/create-admin'
     | '/sub-admin/roles-permissions'
     | '/sub-admin/sub-admin-details'
     | '/inventory/$slug'
+    | '/delivery-staff/'
     | '/inventory/'
+    | '/payments/'
     | '/sub-admin/'
     | '/login'
+    | '/orders/in-progress/$orderId'
+    | '/orders/in-progress/custom-delivery'
+    | '/orders/inward-orders/details'
+    | '/orders/order-info/$orderId'
+    | '/orders/ready-to-ship/$orderId'
+    | '/orders/ready-to-ship/custom-delivery'
+    | '/orders/ready-to-ship/shipment'
     | '/sub-admin/roles-permissions/$id'
     | '/sub-admin/roles-permissions/create'
     | '/sub-admin/sub-admin-details/$id'
+    | '/delivery-staff/create'
+    | '/orders/in-progress/'
+    | '/orders/inward-orders'
+    | '/orders/ready-to-ship/'
     | '/sub-admin/roles-permissions/'
+    | '/orders/inward-orders/details/$orderId'
     | '/sub-admin/roles-permissions/$id/edit'
+    | '/orders/ready-to-ship/shipment/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/alerts'
     | '/dashboard'
-    | '/delivery-staff'
-    | '/payments'
     | '/profile'
     | '/shipments'
     | '/vendors'
     | '/layout'
     | '/'
+    | '/delivery-staff/$staffId'
     | '/orders/custom-delivery'
     | '/orders/delivered'
-    | '/orders/in-progress'
-    | '/orders/inward'
     | '/orders/new-orders'
     | '/orders/order-info'
-    | '/orders/ready-to-ship'
+    | '/payments/deposit-cash'
     | '/sub-admin/create-admin'
     | '/sub-admin/sub-admin-details'
     | '/inventory/$slug'
+    | '/delivery-staff'
     | '/inventory'
+    | '/payments'
     | '/sub-admin'
     | '/login'
+    | '/orders/in-progress/$orderId'
+    | '/orders/in-progress/custom-delivery'
+    | '/orders/inward-orders/details'
+    | '/orders/order-info/$orderId'
+    | '/orders/ready-to-ship/$orderId'
+    | '/orders/ready-to-ship/custom-delivery'
     | '/sub-admin/roles-permissions/$id'
     | '/sub-admin/roles-permissions/create'
     | '/sub-admin/sub-admin-details/$id'
+    | '/delivery-staff/create'
+    | '/orders/in-progress'
+    | '/orders/inward-orders'
+    | '/orders/ready-to-ship'
     | '/sub-admin/roles-permissions'
+    | '/orders/inward-orders/details/$orderId'
     | '/sub-admin/roles-permissions/$id/edit'
+    | '/orders/ready-to-ship/shipment'
   id:
     | '__root__'
     | '/_app'
@@ -385,25 +566,41 @@ export interface FileRouteTypes {
     | '/_app/vendors'
     | '/_auth/layout'
     | '/_auth/'
+    | '/_app/delivery-staff/$staffId'
     | '/_app/orders/custom-delivery'
     | '/_app/orders/delivered'
     | '/_app/orders/in-progress'
-    | '/_app/orders/inward'
     | '/_app/orders/new-orders'
     | '/_app/orders/order-info'
     | '/_app/orders/ready-to-ship'
+    | '/_app/payments/deposit-cash'
     | '/_app/sub-admin/create-admin'
     | '/_app/sub-admin/roles-permissions'
     | '/_app/sub-admin/sub-admin-details'
     | '/_app/inventory/$slug'
+    | '/_app/delivery-staff/'
     | '/_app/inventory/'
+    | '/_app/payments/'
     | '/_app/sub-admin/'
     | '/_auth/login/'
+    | '/_app/orders/in-progress/$orderId'
+    | '/_app/orders/in-progress/custom-delivery'
+    | '/_app/orders/inward-orders/details'
+    | '/_app/orders/order-info/$orderId'
+    | '/_app/orders/ready-to-ship/$orderId'
+    | '/_app/orders/ready-to-ship/custom-delivery'
+    | '/_app/orders/ready-to-ship/shipment'
     | '/_app/sub-admin/roles-permissions/$id'
     | '/_app/sub-admin/roles-permissions/create'
     | '/_app/sub-admin/sub-admin-details/$id'
+    | '/_app/delivery-staff/create/'
+    | '/_app/orders/in-progress/'
+    | '/_app/orders/inward-orders/'
+    | '/_app/orders/ready-to-ship/'
     | '/_app/sub-admin/roles-permissions/'
+    | '/_app/orders/inward-orders/details/$orderId'
     | '/_app/sub-admin/roles-permissions/$id/edit'
+    | '/_app/orders/ready-to-ship/shipment/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -518,12 +715,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSubAdminIndexRouteImport
       parentRoute: typeof AppSubAdminRouteRoute
     }
+    '/_app/payments/': {
+      id: '/_app/payments/'
+      path: '/'
+      fullPath: '/payments/'
+      preLoaderRoute: typeof AppPaymentsIndexRouteImport
+      parentRoute: typeof AppPaymentsRouteRoute
+    }
     '/_app/inventory/': {
       id: '/_app/inventory/'
       path: '/'
       fullPath: '/inventory/'
       preLoaderRoute: typeof AppInventoryIndexRouteImport
       parentRoute: typeof AppInventoryRouteRoute
+    }
+    '/_app/delivery-staff/': {
+      id: '/_app/delivery-staff/'
+      path: '/'
+      fullPath: '/delivery-staff/'
+      preLoaderRoute: typeof AppDeliveryStaffIndexRouteImport
+      parentRoute: typeof AppDeliveryStaffRouteRoute
     }
     '/_app/inventory/$slug': {
       id: '/_app/inventory/$slug'
@@ -553,6 +764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSubAdminCreateAdminRouteRouteImport
       parentRoute: typeof AppSubAdminRouteRoute
     }
+    '/_app/payments/deposit-cash': {
+      id: '/_app/payments/deposit-cash'
+      path: '/deposit-cash'
+      fullPath: '/payments/deposit-cash'
+      preLoaderRoute: typeof AppPaymentsDepositCashRouteRouteImport
+      parentRoute: typeof AppPaymentsRouteRoute
+    }
     '/_app/orders/ready-to-ship': {
       id: '/_app/orders/ready-to-ship'
       path: '/orders/ready-to-ship'
@@ -572,13 +790,6 @@ declare module '@tanstack/react-router' {
       path: '/orders/new-orders'
       fullPath: '/orders/new-orders'
       preLoaderRoute: typeof AppOrdersNewOrdersRouteRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
-    '/_app/orders/inward': {
-      id: '/_app/orders/inward'
-      path: '/orders/inward'
-      fullPath: '/orders/inward'
-      preLoaderRoute: typeof AppOrdersInwardRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/orders/in-progress': {
@@ -602,12 +813,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOrdersCustomDeliveryRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/delivery-staff/$staffId': {
+      id: '/_app/delivery-staff/$staffId'
+      path: '/$staffId'
+      fullPath: '/delivery-staff/$staffId'
+      preLoaderRoute: typeof AppDeliveryStaffStaffIdRouteRouteImport
+      parentRoute: typeof AppDeliveryStaffRouteRoute
+    }
     '/_app/sub-admin/roles-permissions/': {
       id: '/_app/sub-admin/roles-permissions/'
       path: '/'
       fullPath: '/sub-admin/roles-permissions/'
       preLoaderRoute: typeof AppSubAdminRolesPermissionsIndexRouteImport
       parentRoute: typeof AppSubAdminRolesPermissionsRouteRoute
+    }
+    '/_app/orders/ready-to-ship/': {
+      id: '/_app/orders/ready-to-ship/'
+      path: '/'
+      fullPath: '/orders/ready-to-ship/'
+      preLoaderRoute: typeof AppOrdersReadyToShipIndexRouteImport
+      parentRoute: typeof AppOrdersReadyToShipRouteRoute
+    }
+    '/_app/orders/inward-orders/': {
+      id: '/_app/orders/inward-orders/'
+      path: '/orders/inward-orders'
+      fullPath: '/orders/inward-orders'
+      preLoaderRoute: typeof AppOrdersInwardOrdersIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/orders/in-progress/': {
+      id: '/_app/orders/in-progress/'
+      path: '/'
+      fullPath: '/orders/in-progress/'
+      preLoaderRoute: typeof AppOrdersInProgressIndexRouteImport
+      parentRoute: typeof AppOrdersInProgressRouteRoute
+    }
+    '/_app/delivery-staff/create/': {
+      id: '/_app/delivery-staff/create/'
+      path: '/create'
+      fullPath: '/delivery-staff/create'
+      preLoaderRoute: typeof AppDeliveryStaffCreateIndexRouteImport
+      parentRoute: typeof AppDeliveryStaffRouteRoute
     }
     '/_app/sub-admin/sub-admin-details/$id': {
       id: '/_app/sub-admin/sub-admin-details/$id'
@@ -630,6 +876,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSubAdminRolesPermissionsIdRouteRouteImport
       parentRoute: typeof AppSubAdminRolesPermissionsRouteRoute
     }
+    '/_app/orders/ready-to-ship/shipment': {
+      id: '/_app/orders/ready-to-ship/shipment'
+      path: '/shipment'
+      fullPath: '/orders/ready-to-ship/shipment'
+      preLoaderRoute: typeof AppOrdersReadyToShipShipmentRouteRouteImport
+      parentRoute: typeof AppOrdersReadyToShipRouteRoute
+    }
+    '/_app/orders/ready-to-ship/custom-delivery': {
+      id: '/_app/orders/ready-to-ship/custom-delivery'
+      path: '/custom-delivery'
+      fullPath: '/orders/ready-to-ship/custom-delivery'
+      preLoaderRoute: typeof AppOrdersReadyToShipCustomDeliveryRouteRouteImport
+      parentRoute: typeof AppOrdersReadyToShipRouteRoute
+    }
+    '/_app/orders/ready-to-ship/$orderId': {
+      id: '/_app/orders/ready-to-ship/$orderId'
+      path: '/$orderId'
+      fullPath: '/orders/ready-to-ship/$orderId'
+      preLoaderRoute: typeof AppOrdersReadyToShipOrderIdRouteRouteImport
+      parentRoute: typeof AppOrdersReadyToShipRouteRoute
+    }
+    '/_app/orders/order-info/$orderId': {
+      id: '/_app/orders/order-info/$orderId'
+      path: '/$orderId'
+      fullPath: '/orders/order-info/$orderId'
+      preLoaderRoute: typeof AppOrdersOrderInfoOrderIdRouteRouteImport
+      parentRoute: typeof AppOrdersOrderInfoRouteRoute
+    }
+    '/_app/orders/inward-orders/details': {
+      id: '/_app/orders/inward-orders/details'
+      path: '/orders/inward-orders/details'
+      fullPath: '/orders/inward-orders/details'
+      preLoaderRoute: typeof AppOrdersInwardOrdersDetailsRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/orders/in-progress/custom-delivery': {
+      id: '/_app/orders/in-progress/custom-delivery'
+      path: '/custom-delivery'
+      fullPath: '/orders/in-progress/custom-delivery'
+      preLoaderRoute: typeof AppOrdersInProgressCustomDeliveryRouteRouteImport
+      parentRoute: typeof AppOrdersInProgressRouteRoute
+    }
+    '/_app/orders/in-progress/$orderId': {
+      id: '/_app/orders/in-progress/$orderId'
+      path: '/$orderId'
+      fullPath: '/orders/in-progress/$orderId'
+      preLoaderRoute: typeof AppOrdersInProgressOrderIdRouteRouteImport
+      parentRoute: typeof AppOrdersInProgressRouteRoute
+    }
+    '/_app/orders/ready-to-ship/shipment/': {
+      id: '/_app/orders/ready-to-ship/shipment/'
+      path: '/'
+      fullPath: '/orders/ready-to-ship/shipment/'
+      preLoaderRoute: typeof AppOrdersReadyToShipShipmentIndexRouteImport
+      parentRoute: typeof AppOrdersReadyToShipShipmentRouteRoute
+    }
     '/_app/sub-admin/roles-permissions/$id/edit': {
       id: '/_app/sub-admin/roles-permissions/$id/edit'
       path: '/edit'
@@ -637,8 +939,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSubAdminRolesPermissionsIdEditRouteRouteImport
       parentRoute: typeof AppSubAdminRolesPermissionsIdRouteRoute
     }
+    '/_app/orders/inward-orders/details/$orderId': {
+      id: '/_app/orders/inward-orders/details/$orderId'
+      path: '/$orderId'
+      fullPath: '/orders/inward-orders/details/$orderId'
+      preLoaderRoute: typeof AppOrdersInwardOrdersDetailsOrderIdRouteRouteImport
+      parentRoute: typeof AppOrdersInwardOrdersDetailsRouteRoute
+    }
   }
 }
+
+interface AppDeliveryStaffRouteRouteChildren {
+  AppDeliveryStaffStaffIdRouteRoute: typeof AppDeliveryStaffStaffIdRouteRoute
+  AppDeliveryStaffIndexRoute: typeof AppDeliveryStaffIndexRoute
+  AppDeliveryStaffCreateIndexRoute: typeof AppDeliveryStaffCreateIndexRoute
+}
+
+const AppDeliveryStaffRouteRouteChildren: AppDeliveryStaffRouteRouteChildren = {
+  AppDeliveryStaffStaffIdRouteRoute: AppDeliveryStaffStaffIdRouteRoute,
+  AppDeliveryStaffIndexRoute: AppDeliveryStaffIndexRoute,
+  AppDeliveryStaffCreateIndexRoute: AppDeliveryStaffCreateIndexRoute,
+}
+
+const AppDeliveryStaffRouteRouteWithChildren =
+  AppDeliveryStaffRouteRoute._addFileChildren(
+    AppDeliveryStaffRouteRouteChildren,
+  )
 
 interface AppInventoryRouteRouteChildren {
   AppInventorySlugRoute: typeof AppInventorySlugRoute
@@ -652,6 +978,19 @@ const AppInventoryRouteRouteChildren: AppInventoryRouteRouteChildren = {
 
 const AppInventoryRouteRouteWithChildren =
   AppInventoryRouteRoute._addFileChildren(AppInventoryRouteRouteChildren)
+
+interface AppPaymentsRouteRouteChildren {
+  AppPaymentsDepositCashRouteRoute: typeof AppPaymentsDepositCashRouteRoute
+  AppPaymentsIndexRoute: typeof AppPaymentsIndexRoute
+}
+
+const AppPaymentsRouteRouteChildren: AppPaymentsRouteRouteChildren = {
+  AppPaymentsDepositCashRouteRoute: AppPaymentsDepositCashRouteRoute,
+  AppPaymentsIndexRoute: AppPaymentsIndexRoute,
+}
+
+const AppPaymentsRouteRouteWithChildren =
+  AppPaymentsRouteRoute._addFileChildren(AppPaymentsRouteRouteChildren)
 
 interface AppSubAdminRolesPermissionsIdRouteRouteChildren {
   AppSubAdminRolesPermissionsIdEditRouteRoute: typeof AppSubAdminRolesPermissionsIdEditRouteRoute
@@ -723,42 +1062,131 @@ const AppSubAdminRouteRouteChildren: AppSubAdminRouteRouteChildren = {
 const AppSubAdminRouteRouteWithChildren =
   AppSubAdminRouteRoute._addFileChildren(AppSubAdminRouteRouteChildren)
 
+interface AppOrdersInProgressRouteRouteChildren {
+  AppOrdersInProgressOrderIdRouteRoute: typeof AppOrdersInProgressOrderIdRouteRoute
+  AppOrdersInProgressCustomDeliveryRouteRoute: typeof AppOrdersInProgressCustomDeliveryRouteRoute
+  AppOrdersInProgressIndexRoute: typeof AppOrdersInProgressIndexRoute
+}
+
+const AppOrdersInProgressRouteRouteChildren: AppOrdersInProgressRouteRouteChildren =
+  {
+    AppOrdersInProgressOrderIdRouteRoute: AppOrdersInProgressOrderIdRouteRoute,
+    AppOrdersInProgressCustomDeliveryRouteRoute:
+      AppOrdersInProgressCustomDeliveryRouteRoute,
+    AppOrdersInProgressIndexRoute: AppOrdersInProgressIndexRoute,
+  }
+
+const AppOrdersInProgressRouteRouteWithChildren =
+  AppOrdersInProgressRouteRoute._addFileChildren(
+    AppOrdersInProgressRouteRouteChildren,
+  )
+
+interface AppOrdersOrderInfoRouteRouteChildren {
+  AppOrdersOrderInfoOrderIdRouteRoute: typeof AppOrdersOrderInfoOrderIdRouteRoute
+}
+
+const AppOrdersOrderInfoRouteRouteChildren: AppOrdersOrderInfoRouteRouteChildren =
+  {
+    AppOrdersOrderInfoOrderIdRouteRoute: AppOrdersOrderInfoOrderIdRouteRoute,
+  }
+
+const AppOrdersOrderInfoRouteRouteWithChildren =
+  AppOrdersOrderInfoRouteRoute._addFileChildren(
+    AppOrdersOrderInfoRouteRouteChildren,
+  )
+
+interface AppOrdersReadyToShipShipmentRouteRouteChildren {
+  AppOrdersReadyToShipShipmentIndexRoute: typeof AppOrdersReadyToShipShipmentIndexRoute
+}
+
+const AppOrdersReadyToShipShipmentRouteRouteChildren: AppOrdersReadyToShipShipmentRouteRouteChildren =
+  {
+    AppOrdersReadyToShipShipmentIndexRoute:
+      AppOrdersReadyToShipShipmentIndexRoute,
+  }
+
+const AppOrdersReadyToShipShipmentRouteRouteWithChildren =
+  AppOrdersReadyToShipShipmentRouteRoute._addFileChildren(
+    AppOrdersReadyToShipShipmentRouteRouteChildren,
+  )
+
+interface AppOrdersReadyToShipRouteRouteChildren {
+  AppOrdersReadyToShipOrderIdRouteRoute: typeof AppOrdersReadyToShipOrderIdRouteRoute
+  AppOrdersReadyToShipCustomDeliveryRouteRoute: typeof AppOrdersReadyToShipCustomDeliveryRouteRoute
+  AppOrdersReadyToShipShipmentRouteRoute: typeof AppOrdersReadyToShipShipmentRouteRouteWithChildren
+  AppOrdersReadyToShipIndexRoute: typeof AppOrdersReadyToShipIndexRoute
+}
+
+const AppOrdersReadyToShipRouteRouteChildren: AppOrdersReadyToShipRouteRouteChildren =
+  {
+    AppOrdersReadyToShipOrderIdRouteRoute:
+      AppOrdersReadyToShipOrderIdRouteRoute,
+    AppOrdersReadyToShipCustomDeliveryRouteRoute:
+      AppOrdersReadyToShipCustomDeliveryRouteRoute,
+    AppOrdersReadyToShipShipmentRouteRoute:
+      AppOrdersReadyToShipShipmentRouteRouteWithChildren,
+    AppOrdersReadyToShipIndexRoute: AppOrdersReadyToShipIndexRoute,
+  }
+
+const AppOrdersReadyToShipRouteRouteWithChildren =
+  AppOrdersReadyToShipRouteRoute._addFileChildren(
+    AppOrdersReadyToShipRouteRouteChildren,
+  )
+
+interface AppOrdersInwardOrdersDetailsRouteRouteChildren {
+  AppOrdersInwardOrdersDetailsOrderIdRouteRoute: typeof AppOrdersInwardOrdersDetailsOrderIdRouteRoute
+}
+
+const AppOrdersInwardOrdersDetailsRouteRouteChildren: AppOrdersInwardOrdersDetailsRouteRouteChildren =
+  {
+    AppOrdersInwardOrdersDetailsOrderIdRouteRoute:
+      AppOrdersInwardOrdersDetailsOrderIdRouteRoute,
+  }
+
+const AppOrdersInwardOrdersDetailsRouteRouteWithChildren =
+  AppOrdersInwardOrdersDetailsRouteRoute._addFileChildren(
+    AppOrdersInwardOrdersDetailsRouteRouteChildren,
+  )
+
 interface AppRouteRouteChildren {
   AppAlertsRouteRoute: typeof AppAlertsRouteRoute
   AppDashboardRouteRoute: typeof AppDashboardRouteRoute
-  AppDeliveryStaffRouteRoute: typeof AppDeliveryStaffRouteRoute
+  AppDeliveryStaffRouteRoute: typeof AppDeliveryStaffRouteRouteWithChildren
   AppInventoryRouteRoute: typeof AppInventoryRouteRouteWithChildren
-  AppPaymentsRouteRoute: typeof AppPaymentsRouteRoute
+  AppPaymentsRouteRoute: typeof AppPaymentsRouteRouteWithChildren
   AppProfileRouteRoute: typeof AppProfileRouteRoute
   AppShipmentsRouteRoute: typeof AppShipmentsRouteRoute
   AppSubAdminRouteRoute: typeof AppSubAdminRouteRouteWithChildren
   AppVendorsRouteRoute: typeof AppVendorsRouteRoute
   AppOrdersCustomDeliveryRouteRoute: typeof AppOrdersCustomDeliveryRouteRoute
   AppOrdersDeliveredRouteRoute: typeof AppOrdersDeliveredRouteRoute
-  AppOrdersInProgressRouteRoute: typeof AppOrdersInProgressRouteRoute
-  AppOrdersInwardRouteRoute: typeof AppOrdersInwardRouteRoute
+  AppOrdersInProgressRouteRoute: typeof AppOrdersInProgressRouteRouteWithChildren
   AppOrdersNewOrdersRouteRoute: typeof AppOrdersNewOrdersRouteRoute
-  AppOrdersOrderInfoRouteRoute: typeof AppOrdersOrderInfoRouteRoute
-  AppOrdersReadyToShipRouteRoute: typeof AppOrdersReadyToShipRouteRoute
+  AppOrdersOrderInfoRouteRoute: typeof AppOrdersOrderInfoRouteRouteWithChildren
+  AppOrdersReadyToShipRouteRoute: typeof AppOrdersReadyToShipRouteRouteWithChildren
+  AppOrdersInwardOrdersDetailsRouteRoute: typeof AppOrdersInwardOrdersDetailsRouteRouteWithChildren
+  AppOrdersInwardOrdersIndexRoute: typeof AppOrdersInwardOrdersIndexRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppAlertsRouteRoute: AppAlertsRouteRoute,
   AppDashboardRouteRoute: AppDashboardRouteRoute,
-  AppDeliveryStaffRouteRoute: AppDeliveryStaffRouteRoute,
+  AppDeliveryStaffRouteRoute: AppDeliveryStaffRouteRouteWithChildren,
   AppInventoryRouteRoute: AppInventoryRouteRouteWithChildren,
-  AppPaymentsRouteRoute: AppPaymentsRouteRoute,
+  AppPaymentsRouteRoute: AppPaymentsRouteRouteWithChildren,
   AppProfileRouteRoute: AppProfileRouteRoute,
   AppShipmentsRouteRoute: AppShipmentsRouteRoute,
   AppSubAdminRouteRoute: AppSubAdminRouteRouteWithChildren,
   AppVendorsRouteRoute: AppVendorsRouteRoute,
   AppOrdersCustomDeliveryRouteRoute: AppOrdersCustomDeliveryRouteRoute,
   AppOrdersDeliveredRouteRoute: AppOrdersDeliveredRouteRoute,
-  AppOrdersInProgressRouteRoute: AppOrdersInProgressRouteRoute,
-  AppOrdersInwardRouteRoute: AppOrdersInwardRouteRoute,
+  AppOrdersInProgressRouteRoute: AppOrdersInProgressRouteRouteWithChildren,
   AppOrdersNewOrdersRouteRoute: AppOrdersNewOrdersRouteRoute,
-  AppOrdersOrderInfoRouteRoute: AppOrdersOrderInfoRouteRoute,
-  AppOrdersReadyToShipRouteRoute: AppOrdersReadyToShipRouteRoute,
+  AppOrdersOrderInfoRouteRoute: AppOrdersOrderInfoRouteRouteWithChildren,
+  AppOrdersReadyToShipRouteRoute: AppOrdersReadyToShipRouteRouteWithChildren,
+  AppOrdersInwardOrdersDetailsRouteRoute:
+    AppOrdersInwardOrdersDetailsRouteRouteWithChildren,
+  AppOrdersInwardOrdersIndexRoute: AppOrdersInwardOrdersIndexRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(

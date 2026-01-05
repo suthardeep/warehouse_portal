@@ -1,6 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
-import ComingSoon from '@/components/empty-states/ComingSoon';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/orders/ready-to-ship')({
-  component: () => <ComingSoon />,
+  component: ReadyToShipLayout,
 });
+
+function ReadyToShipLayout() {
+  return <Outlet />; 
+}

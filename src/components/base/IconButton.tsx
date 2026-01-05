@@ -1,6 +1,6 @@
 import React from "react";
 import { type LucideIcon } from "lucide-react";
-import { cn } from "demaze-ui-lib/utils";
+import { cn } from "@/utils/helpers";
 
 const sizeVariants = {
   xs: { size: 14, stroke: 1.5, padding: 0.5 },

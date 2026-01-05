@@ -1,5 +1,5 @@
 import React from "react";
-
+import { useNavigate } from "@tanstack/react-router";
 import { Table } from "@/components/table/Table";
 import { ColumnDef, FilterChip, FilterConfig } from "@/components/table/table.types";
 import { inwardOrders } from "../utils/dummyData"; 
@@ -48,6 +48,14 @@ const columns: ColumnDef<InwardOrder>[] = [
 ];
 
 const InwardOrdersTable: React.FC = () => {
+  const navigate = useNavigate();
+
+  const handleViewOrder = (order: InwardOrder) => {
+    navigate({
+      to: '/orders/inward-orders/details/$orderId',
+      params: { orderId: order.orderId }
+    });
+  };
   const filters: FilterConfig[] = [
     {
       type: "dropdown",
@@ -120,7 +128,11 @@ const InwardOrdersTable: React.FC = () => {
       searchable
       filters={filters}
       rowActions={[
-        { label: "View", icon: "Eye", onClick: () => {} },
+        { 
+          label: "View", 
+          icon: "Eye", 
+          onClick: (order) => handleViewOrder(order)
+        },
       ]}
       filterChips={filterChips}
     />

@@ -88,9 +88,26 @@ import {
   Globe,
   LucideIcon,
   LucideProps,
-  Sparkles ,
+  Clock,
   Rocket ,
-  Clock
+  Sparkles ,
+  ArrowLeft ,
+  Scaling ,
+    RectangleHorizontal ,
+  Square ,
+  SquareRoundCorner ,
+  Edit ,
+  ImageOff,
+  AlignLeft,
+  AlignCenter,
+  AlignRight ,
+  CheckCircle  ,
+  Layers ,
+  CircleX ,
+  GripVertical ,
+  PlusCircle ,
+  SquarePlus ,
+  Ruler
 } from "lucide-react";
 
 import { customIconRegistry, type CustomIconName } from "@/assets/icons";
@@ -184,10 +201,26 @@ const lucideIconRegistry = {
   Palette,
   MapPin,
   Globe,
-   Sparkles ,
-  Rocket ,
-  Clock
-  
+  Clock ,
+    Rocket ,
+  Sparkles ,
+  ArrowLeft ,
+  Scaling ,
+  RectangleHorizontal ,
+  Square ,
+  SquareRoundCorner ,
+  Edit ,
+  ImageOff,
+  AlignLeft,
+  AlignCenter,
+  AlignRight ,
+  CheckCircle ,
+  Layers ,
+  CircleX ,
+  GripVertical ,
+  PlusCircle ,
+  SquarePlus , 
+  Ruler ,
   
 } satisfies Record<string, LucideIcon>;
 

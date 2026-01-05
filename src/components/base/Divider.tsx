@@ -1,4 +1,4 @@
-import { cn } from "demaze-ui-lib/utils";
+import { cn } from "@/utils/helpers";
 
 interface DividerProps {
   className?: string;

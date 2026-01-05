@@ -1,6 +1,6 @@
 import { cn } from "@/utils/helpers";
 import React, { forwardRef, type InputHTMLAttributes, useState } from "react";
-import Label from "./Label";
+import {Label} from "./Label";
 import ErrorText from "./ErrorText";
 import Icon from "./Icon";
 
@@ -45,13 +45,13 @@ export interface InputProps extends InputHTMLAttributesWithoutConflicts {
 export type InputRef = HTMLInputElement;
 
 const borderClasses = {
-  default: "border-base-content/30",
+  default: "border-input-border",
   error: "border-error",
   success: "border-success",
 };
 
 const textClasses = {
-  primary: "text-base-content",
+  primary: "text-body-content",
   placeholder: "placeholder:text-disabled-content",
 };
 
@@ -65,7 +65,7 @@ const disabledClasses =
   "disabled:bg-base-2 disabled:text-disabled-content disabled:cursor-not-allowed disabled:opacity-70";
 
 const toggleButtonClasses =
-  "cursor-pointer transition-colors duration-200 focus:outline-none text-body-content hover:text-base-content";
+  "cursor-pointer transition-colors duration-200 focus:outline-none text-body-content hover:text-body-content";
 
 const Input = forwardRef<InputRef, InputProps>(
   (
@@ -79,7 +79,7 @@ const Input = forwardRef<InputRef, InputProps>(
       success = false,
       rightElement,
       leftElement,
-      required = false,
+      required = true,
       fullWidth = false,
       variant = "filled",
       inputSize = "md",
@@ -118,6 +118,7 @@ const Input = forwardRef<InputRef, InputProps>(
     const getVariantClasses = () => {
       const baseClasses = "border transition-all duration-200 ease-in-out";
 
+      // Priority: error > success > default
       const getBorderClass = () => {
         if (error) return borderClasses.error;
         if (success) return borderClasses.success;
@@ -314,5 +315,6 @@ const Input = forwardRef<InputRef, InputProps>(
 );
 
 Input.displayName = "Input";
+
 
 export { Input };

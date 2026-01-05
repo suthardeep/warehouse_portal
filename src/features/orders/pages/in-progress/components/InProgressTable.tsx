@@ -1,5 +1,6 @@
 import { Table } from "@/components/table/Table";
 import { ColumnDef, FilterChip, FilterConfig } from "@/components/table/table.types";
+import { useNavigate } from "@tanstack/react-router";
 import inProgressOrders from "../utils/dummyData"; 
 
 
@@ -40,6 +41,7 @@ const columns: ColumnDef<InProgressOrder>[] = [
     header: "Status",
     cellType: "badge",           
     sortable: true,
+    align:"center" ,
     badgeConfig: {
       colorMap: {
         "Processing": "blue",
@@ -57,6 +59,24 @@ const columns: ColumnDef<InProgressOrder>[] = [
 
 
 const InProgressTable = () => {
+  const navigate = useNavigate();
+
+  const handleViewOrder = (order: InProgressOrder) => {
+    console.log('Clicked view for order:', order);
+    
+    // Check if delivery type is custom
+    const isCustomDelivery = order.deliveredBy.toLowerCase().includes('custom') || 
+                            order.deliveredBy === 'Custom Delivery';
+    
+    console.log('Is custom delivery:', isCustomDelivery, 'DeliveredBy:', order.deliveredBy);
+    
+    // Navigate to in-progress order details page with delivery type
+    navigate({
+      to: '/orders/in-progress/$orderId',
+      params: { orderId: order.orderId },
+      search: { deliveryType: isCustomDelivery ? 'custom' : 'regular' }
+    });
+  };
 
   const filters: FilterConfig[] = [
     {
@@ -111,13 +131,16 @@ const InProgressTable = () => {
     <Table
       columns={columns}
       data={inProgressOrders}
-      title="In-Progress Orders"
       searchable
       filters={filters}
       filterChips={filterChips}
   
       rowActions={[
-        { label: "View", icon: "Eye", onClick: () => {} },
+        { 
+          label: "View", 
+          icon: "Eye", 
+          onClick: (order) => handleViewOrder(order)
+        },
       ]}
     />
   );

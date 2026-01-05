@@ -1,17 +1,8 @@
 import React from "react";
-
+import { useNavigate } from "@tanstack/react-router";
 import { Table } from "@/components/table/Table";
 import { ColumnDef, FilterConfig } from "@/components/table/table.types";
-import readyToShipOrders from "../utils/dummyData";
-
-interface ReadyToShipOrder {
-  sku: string;
-  customerName: string;
-  receivedDate: string;
-  paymentType: string;
-  location: string;
-  amount: string;
-}
+import readyToShipOrders, { type ReadyToShipOrder } from "../utils/dummyData";
 
 const columns: ColumnDef<ReadyToShipOrder>[] = [
   {
@@ -59,6 +50,7 @@ const columns: ColumnDef<ReadyToShipOrder>[] = [
 ];
 
 const ReadyToShipTable = () => {
+  const navigate = useNavigate();
 
   const filters: FilterConfig[] = [
     {
@@ -91,11 +83,19 @@ const ReadyToShipTable = () => {
     <Table
       columns={columns}
       data={readyToShipOrders}
-      title="Ready to Ship Orders"
       searchable
       filters={filters}
       rowActions={[
-        { label: "View", icon: "Eye", onClick: () => {} },
+        { 
+          label: "View", 
+          icon: "Eye", 
+          onClick: (order) => {
+            navigate({ 
+              to: '/orders/ready-to-ship/$orderId', 
+              params: { orderId: order.sku } 
+            })
+          } 
+        },
       ]}
       
 

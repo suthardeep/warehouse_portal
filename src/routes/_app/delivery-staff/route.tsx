@@ -1,6 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router';
-import ComingSoon from '@/components/empty-states/ComingSoon';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import DeliveryStaffTable from '@/features/delivery-staff/components/DeliveryStaffTable';
 
 export const Route = createFileRoute('/_app/delivery-staff')({
-  component: () => <ComingSoon />,
+  component: DeliveryStaffPage,
 });
+
+function DeliveryStaffPage() {
+  return (
+
+    <Outlet></Outlet>
+ 
+  );
+}

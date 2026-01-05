@@ -1,6 +1,7 @@
 import { Table } from "@/components/table/Table";
 import { ColumnDef, FilterConfig } from "@/components/table/table.types";
 import newOrdersData from '../utils/dummyData'
+import { useNavigate } from "@tanstack/react-router"
 
 interface NewOrdersData {
   sku: string;
@@ -44,6 +45,8 @@ const columns: ColumnDef<NewOrdersData>[] = [
 ];
 
 const NewOrders = () => {
+  const navigate = useNavigate()
+  
   const filters: FilterConfig[] = [
   
     
@@ -52,7 +55,6 @@ const NewOrders = () => {
       key: "city",
       label: "City",
       value: 'City',
-      icon: 'Map', 
       options: [
         { label: "All Categories", value: "" },
         { label: "Electronics", value: "Electronics" },
@@ -81,11 +83,19 @@ const NewOrders = () => {
     <Table 
       columns={columns} 
       data={newOrdersData}
-      title="New Orders"
       searchable
       filters={filters} // ✨ Now supports all filter types!
       rowActions={[
-        { label: "View", icon: "Eye", onClick: () => {} },
+        { 
+          label: "View", 
+          icon: "Eye", 
+          onClick: (row) => {
+            navigate({ 
+              to: '/orders/order-info/$orderId', 
+              params: { orderId: row.sku } 
+            })
+          } 
+        },
       ]}
     />
   );

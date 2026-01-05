@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
-import ComingSoon from '@/components/empty-states/ComingSoon';
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/payments')({
-  component: () => <ComingSoon />,
-});
+  component: () => (
+      <Outlet></Outlet>
+  )
+})

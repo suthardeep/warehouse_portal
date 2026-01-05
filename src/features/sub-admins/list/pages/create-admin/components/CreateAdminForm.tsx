@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { MediaPicker } from "@/components/media-picker/MediaPicker";
 import { Input } from "@/components/base/Input";
 import { Button } from "@/components/base/Button";
-import Dropdown from "@/components/base/DropDown";
+import Dropdown from "@/components/base/Dropdown";
 import { cn } from "@/utils/helpers";
 import { CreateAdminFormData, CreateAdminSchema, CreateSubAdminPayloadSchema } from "../../../../schemas/createAdmin.schema";
 import { CreateAdminFormProps } from "../../../types/subAdmin";

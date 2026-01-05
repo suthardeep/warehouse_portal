@@ -49,9 +49,12 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     const { user } = useAuthStore();
 
     // Get user data from store
-    const userName = user ? user.fullName : "Warehouse User";
-    const userRole = user?.role || "Warehouse";
-    const userAvatar = user?.imageUrl; 
+    const userName = user ? `${user.firstName} ${user.lastName}` : "Admin User";
+    const userRole = user?.role || "Admin";
+    const userAvatar = user?.imageUrl;
+
+
+    
 
     React.useEffect(() => {
       if (activePath !== undefined) {
@@ -91,13 +94,7 @@ const toggleExpand = (item: MenuItem) => {
           "sidebar flex flex-col h-full  rounded-lg overflow-hidden bg-base-1",
           "shadow-[0px_2px_4px_-2px_rgba(0,0,0,0.06),0px_4px_6px_-1px_rgba(0,0,0,0.1)]",
           containerClassName
-        )
-        
-    }
-
-
-
-
+        )}
         {...props}
       >
         <SidebarHeader 

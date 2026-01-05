@@ -19,7 +19,7 @@ export const sidebarMenuItems: MenuItem[] = [
       { label: "Ready to Ship Orders", path: "/orders/ready-to-ship" },
       { label: "In-Progress Orders", path: "/orders/in-progress" },
       { label: "Delivered Orders", path: "/orders/delivered" },
-      { label: "Inward Orders", path: "/orders/inward" },
+      { label: "Inward Orders", path: "/orders/inward-orders" },
       { label: "Custom Delivery", path: "/orders/custom-delivery" },
     ],
   },

@@ -10,6 +10,7 @@ interface SidebarMenuProps {
   internalActivePath: string;
   onToggleExpand: (item: MenuItem) => void;
   onNavigate: (path: string) => void;
+
 }
 
 const SidebarMenu: React.FC<SidebarMenuProps> = ({

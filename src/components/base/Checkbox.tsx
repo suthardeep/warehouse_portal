@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
-import { cn } from "demaze-ui-lib/utils";
-import { Label } from "demaze-ui-lib/components";
-import { ErrorText } from "demaze-ui-lib/components";
+import { cn } from "@/utils/helpers";
+import Label from "./Label";
+import ErrorText from "./ErrorText";
 
 export interface CheckboxProps {
   label?: string | React.ReactNode;
@@ -35,7 +35,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       error,
       success = false,
       helperText,
-      required = false,
+      required = true,
       disabled = false,
       fullWidth = false,
       containerClassName,
@@ -74,8 +74,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           containerClassName
         )}
       >
-        <div className="flex items-start gap-3">
-          <div className="relative flex items-center">
+        <div className="flex items-center gap-3">
+          <div className="relative flex items-center flex-shrink-0">
             <input
               ref={ref}
               type="checkbox"
@@ -145,7 +145,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             <Label
               required={required}
               className={cn(
-                "cursor-pointer select-none mt-0.5",
+                "cursor-pointer select-none",
                 error && "text-error",
                 success && !error && "text-success",
                 disabled && "opacity-50 cursor-not-allowed",
@@ -179,3 +179,5 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
 Checkbox.displayName = "Checkbox";
 export default Checkbox;
+
+export {Checkbox}

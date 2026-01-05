@@ -126,7 +126,7 @@ const MobileNumberInput = forwardRef<HTMLInputElement, MobileNumberInputProps>(
     return (
       <div className={cn("w-full space-y-1", containerClassName)}>
         {label && (
-         <Label required={true} className={error ? "text-error" : ""}>{label}</Label>
+         <Label required={required} className={cn(error ? "text-error" : "", labelClassName)}>{label}</Label>
         )}
 
         <div className="relative">

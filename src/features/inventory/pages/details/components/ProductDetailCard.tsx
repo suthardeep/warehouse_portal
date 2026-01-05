@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { cn } from "@/utils/helpers";
 import { Button } from "@/components/base/Button";
-import { IconName } from "@/components/base/Icon";
 import { ProductDetailCardProps } from "./inventoryDetails";
 import { RequestStockModal } from "./RequestStockModal";
 
@@ -27,9 +26,9 @@ export const ProductDetailCard: React.FC<ProductDetailCardProps> = ({
 
   return (
     <>
-      <div className={cn("flex flex-col lg:flex-row gap-6 bg-white p-6 items-stretch rounded-lg", className)}>
+      <div className={cn("flex flex-col lg:flex-row gap-6 bg-white = items-stretch rounded-lg p-6 ", className)}>
         <div className={cn(
-          "bg-base-2 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0 w-full lg:w-1/2 min-h-[200px] sm:min-h-[300px] lg:min-h-[400px]",
+          "bg-base-2 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0 w-full lg:w-1/2 min-h-[200px] sm:min-h-[300px] lg:min-h-[400px] ",
           imageClassName
         )}>
           <img

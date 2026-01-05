@@ -1,0 +1,11 @@
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/_app/orders/inward-orders/details')({
+  component: RouteComponent,
+})
+
+function RouteComponent() {
+  return (
+    <Outlet></Outlet>
+  )
+}

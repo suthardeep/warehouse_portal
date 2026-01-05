@@ -1,15 +1,20 @@
+
+
+
+
+
 import React, { forwardRef, useState, useRef, useEffect } from "react";
 import { cn } from "@/utils/helpers";
 import Label from "./Label";
 import ErrorText from "./ErrorText";
 import Icon from "./Icon";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScrolling";
-import { IconName } from "demaze-ui-lib";
 
 export interface DropdownOption {
   value: string | number;
   label: string;
   disabled?: boolean;
+  thumbnail?: string;
 }
 
 export interface DropdownProps {
@@ -42,8 +47,9 @@ export interface DropdownProps {
   icon?: React.ReactNode;
   noOptionsText?: string;
   maxHeight?: string;
-  clearable?: boolean; // NEW PROP
+  clearable?:boolean
 }
+
 
 const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
   label,
@@ -72,6 +78,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
   icon,
   noOptionsText = "No options found",
   maxHeight = "300px",
+  clearable=false 
 }, ref) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -195,7 +202,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
           {displayValue}
         </span>
         <div className="flex items-center gap-2">
-          {hasValue && !disabled && (
+          {hasValue && !disabled && clearable && (
             <div onClick={handleClear} className="cursor-pointer">
               <Icon 
                 name="X"
@@ -256,13 +263,22 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(({
                     className={cn(
                       "flex items-center justify-between px-3 py-2 cursor-pointer transition-colors",
                       "hover:bg-base-2",
-                      isSelected && "bg-primary/10", 
+                      isSelected && "bg-primary/10",
                       option.disabled && "opacity-50 cursor-not-allowed"
                     )}
                   >
-                    <span className="text-sm text-base-content">
-                      {option.label}
-                    </span>
+                    <div className="flex items-center gap-3 flex-1">
+                      {option.thumbnail && (
+                        <img
+                          src={option.thumbnail}
+                          alt={option.label}
+                          className="w-10 h-14 object-cover rounded border border-input-border"
+                        />
+                      )}
+                      <span className="text-sm text-base-content">
+                        {option.label}
+                      </span>
+                    </div>
                     {isSelected && (
                       <Icon name="Check" size={16} className="text-success" />
                     )}
